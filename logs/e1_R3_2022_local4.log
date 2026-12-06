@@ -1,0 +1,50 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/06 00:49:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/06 00:49:30 INFO SparkContext: Running Spark version 4.3.0
+26/12/06 00:49:30 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/06 00:49:30 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+E1 run R3_2022_local4: input data/gsod/2022/*.csv  master local[4]  cores 4
+
+=== 3.A part 2: trends, rankings, outputs ===
+   wrote output/e1/temp_monthly.csv
+   wrote output/e1/temp_yearly_trend.csv
+   stations with a valid mean in all 1 years (2022-2022): 10189
+
+   0 countries with >= 3 complete stations
+
+   Top 10 largest WARMING slope (C/year):
+
+   Top 10 largest COOLING slope (C/year):
+
+   Mean temperature per year (complete stations only):
+      2022  12.939 C   (3665722 station-days)
+
+   Neighbour check: 6388 readings >= 45 C, 186 NOT confirmed by a nearby station -> excluded
+      rejected  56.0 C  2022-06-26  STEVEN A BEAN MUNICIPAL, ME US     UNITED STATES
+      rejected  55.0 C  2022-02-11  SITEKI, WZ                         SWAZILAND
+      rejected  53.9 C  2022-08-07  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  52.2 C  2022-07-30  QUANTICO MCAS, VA US               UNITED STATES
+      rejected  51.7 C  2022-08-06  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  51.5 C  2022-05-05  ALPHA BURNS, WY US                 UNITED STATES
+      rejected  51.0 C  2022-07-19  SITEKI, WZ                         SWAZILAND
+      rejected  50.3 C  2022-10-03  RUSTENBURG, SF                     SOUTH AFRICA
+      rejected  50.1 C  2022-06-14  BISHA, SA                          SAUDI ARABIA
+      rejected  50.0 C  2022-06-17  DJIBOUTI AMBOULI, DJ               DJIBOUTI
+
+   Top 10 daily MAX (hottest day per station):
+     1.   53.0 C  2022-08-05  ABADAN, IR                         IRAN
+     2.   52.6 C  2022-08-04  BASRAH INTERNATIONAL, IZ           IRAQ
+     3.   52.3 C  2022-08-05  ABDALY, KU                         KUWAIT
+     4.   52.1 C  2022-06-06  JAHRA, KU                          KUWAIT
+     5.   52.1 C  2022-08-07  SULAIBIYA, KU                      KUWAIT
+     6.   51.8 C  2022-08-05  AMARAH, IZ                         IRAQ
+     7.   51.8 C  2022-08-09  BASRAH AIRPORT, IZ                 IRAQ
+     8.   51.6 C  2022-08-05  SABRIYAH, KU                       KUWAIT
+     9.   51.6 C  2022-08-04  RAFAEI, IZ                         IRAQ
+    10.   51.6 C  2022-08-09  SAFI ABAD DEZFUL, IR               IRAN
+   wrote output/e1/top_max_temp_stations.csv
+
+E1 RESULT: {'run': 'R3_2022_local4', 'input': 'data/gsod/2022/*.csv', 'master': 'local[4]', 'cores': 4, 'rows': 3982389, 'build_s': 106.0, 'analysis_s': 64.5, 'total_s': 170.5, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 2595.7, 'shuffle_read_mb': 17.8, 'shuffle_write_mb': 12.9}

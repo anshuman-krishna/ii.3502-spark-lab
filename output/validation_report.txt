@@ -1,0 +1,62 @@
+VALIDATION REPORT
+
+1. PLAUSIBLE RANGES
+   TEMP  n= 11927166  min   -81.28  max    43.33  mean   13.50 C
+   MAX   n= 11919179  min   -80.61  max    56.00  mean   18.88 C
+   MIN   n= 11917719  min   -82.00  max    42.00  mean    8.40 C
+   PRCP  n=  7046835  min     0.00  max   503.68  mean    2.83 mm
+   GUST  n=  3171656  min     9.70  max   107.20  mean   22.61 kn
+   All temperatures within (-90.0, 57.0) C (no 9999.9-derived values): YES
+   MIN <= TEMP <= MAX (tolerance 0.5 C): 0 of 11913356 rows violate it (0.000%)
+
+2. COVERAGE & COMPLETENESS
+   2022: 2022-01-01 .. 2022-12-31  365/365 dates, median 10914 stations/day
+   2023: 2023-01-01 .. 2023-12-31  365/365 dates, median 11059 stations/day
+   2024: 2024-01-01 .. 2024-12-31  366/366 dates, median 10999 stations/day
+         under-reported (< 50% of median): 03-28 (2224), 03-29 (2231), 03-30 (2225), 03-31 (2213), 05-01 (2757), 08-12 (3416), 11-18 (2353), 11-19 (2357), 11-20 (2465), 11-21 (2739), 12-01 (2636)
+   Thresholds used: temperature month >= 20 days, year >= 300 days; precipitation station-year >= 300 reported days.
+
+3. HEMISPHERE CHECK (warmest season by mean TEMP)
+   AUSTRALIA     warmest = Summer ( 23.2 C)  expected Summer = Dec-Feb: OK
+   ARGENTINA     warmest = Summer ( 23.3 C)  expected Summer = Dec-Feb: OK
+   SOUTH AFRICA  warmest = Summer ( 22.4 C)  expected Summer = Dec-Feb: OK
+   NEW ZEALAND   warmest = Summer ( 17.1 C)  expected Summer = Dec-Feb: OK
+   CHILE         warmest = Summer ( 16.9 C)  expected Summer = Dec-Feb: OK
+   FRANCE        warmest = Summer ( 21.1 C)  expected Summer = Jun-Aug: OK
+   CANADA        warmest = Summer ( 16.2 C)  expected Summer = Jun-Aug: OK
+   JAPAN         warmest = Summer ( 25.5 C)  expected Summer = Jun-Aug: OK
+
+4. KNOWN STATIONS vs CLIMATE NORMALS (approx. 1991-2020)
+   OSLO BLINDERN     2023    6.97 C  (362 days)  normal ~6.9 C  diff +0.1
+   OSLO BLINDERN     2024    7.71 C  (355 days)  normal ~6.9 C  diff +0.8
+   PARIS MONTSOURIS  2022   14.01 C  (365 days)  normal ~12.5 C  diff +1.5
+   PARIS MONTSOURIS  2023   13.93 C  (365 days)  normal ~12.5 C  diff +1.4
+   PARIS MONTSOURIS  2024   13.32 C  (355 days)  normal ~12.5 C  diff +0.8
+   LISBOA            2022   17.31 C  (365 days)  normal ~17.4 C  diff -0.1
+   LISBOA            2023   17.42 C  (364 days)  normal ~17.4 C  diff +0.0
+   LISBOA            2024   17.29 C  (355 days)  normal ~17.4 C  diff -0.1
+
+5. COUNTRY MAPPING
+   Stations: 12892 mapped+unmapped; unmapped stations: 25 (17007 rows)
+   Unmapped codes: (no code) x2, AE x9, EH x1, JP x3, NN x1, OM x1, PY x1, RU x1, TR x4, UC x1, XK x1
+   Rows dropped for missing LATITUDE/NAME (no_location): 37699
+   5 random mappings (seed 42, verify by hand against country-list.txt):
+      95638099999  ESPERANCE AERO, AS                   -> AS -> AUSTRALIA
+      48846099999  HA TINH, VM                          -> VM -> VIETNAM
+      70305999999  KING COVE, AK US                     -> US -> UNITED STATES
+      01105099999  ROTVAER, NO                          -> NO -> NORWAY
+      62225099999  TRAGEN, LY                           -> LY -> LIBYA
+
+6. DATA-QUALITY COUNTERS (accumulators)
+   malformed                 0
+   missing_TEMP              0
+   missing_MAX            7987
+   missing_MIN            9447
+   missing_PRCP         951031
+   missing_WDSP         425502
+   missing_GUST        8755510
+   unreported_PRCP     3926783
+   synop_PRCP             2517
+   no_location           37699
+   unmapped_rows         17007
+   Note: Spark retries of failed tasks can over-count accumulators updated inside transformations.

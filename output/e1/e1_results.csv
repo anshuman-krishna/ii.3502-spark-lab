@@ -1,0 +1,6 @@
+run,input,master,cores,rows,build_s,analysis_s,total_s,jobs,stages,tasks,input_mb,shuffle_read_mb,shuffle_write_mb
+R1_2022_local1,data/gsod/2022/*.csv,local[1],1,3982389,197.0,109.0,306.0,16,38,835,2595.7,17.8,12.9
+R2_2022_local2,data/gsod/2022/*.csv,local[2],2,3982389,120.3,63.7,184.0,16,38,835,2595.7,17.8,12.9
+R3_2022_local4,data/gsod/2022/*.csv,local[4],4,3982389,106.0,64.5,170.5,16,38,835,2595.7,17.8,12.9
+R4_2y_localall,"data/gsod/2022/*.csv,data/gsod/2023/*.csv",local[*],4,8007728,202.9,112.9,315.8,16,38,835,5213.3,31.6,23.4
+R5_3y_localall,data/gsod/*/*.csv,local[*],4,11927166,300.4,162.1,462.6,16,38,835,7768.5,45.2,34.1

@@ -1,0 +1,199 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 21:00:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 21:00:03 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 21:00:03 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 21:00:03 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+Input: data/gsod/*/*.csv
+Base rows: 11927166
+   malformed      0
+   missing_TEMP   0
+   missing_MAX    7987
+   missing_MIN    9447
+   missing_PRCP   951031
+   missing_WDSP   425502
+   missing_GUST   8755510
+   unreported_PRCP 3926783
+   synop_PRCP     2517
+   no_location    37699
+   unmapped_rows  17007
+
+=== 3.B demo: seasonal pattern per country ===
+                   Winter    Spring    Summer    Autumn
+   ALBANIA           3.33      2.66      1.04      4.15
+   ALGERIA           0.93      0.87      0.23      0.68
+   AMERICAN SAMOA      2.87      4.64      7.26      4.82
+   ANGUILLA          1.28      1.24      2.99      5.32
+   ANTARCTICA        1.57      1.34      1.01      1.43
+   ANTIGUA AND BARBUDA      1.63      1.98      2.35      2.81
+   ARGENTINA         0.93      2.34      2.99      2.54
+   ARMENIA           0.34      1.34      0.80      0.58
+   ARUBA             1.51      0.33      2.32      1.95
+   AUSTRALIA         1.77      1.99      3.19      2.59
+   AUSTRIA           1.64      2.32      3.83      2.76
+   AZERBAIJAN        0.23      0.29      0.24      0.39
+   BAHAMAS THE       2.03      3.74      5.24      4.20
+   BANGLADESH        0.43      4.71     16.03      7.35
+   BELGIUM           3.09      2.24      2.28      2.88
+   BELIZE            3.95      2.04      8.31      9.58
+   BENIN             0.18      3.08      5.48      4.19
+   BERMUDA           3.81      4.01      5.62      7.60
+   BOSNIA AND HERZEGOVINA      3.16      2.94      1.91      3.53
+   BRAZIL            2.23      3.08      4.42      4.13
+   BRITISH INDIAN OCEAN TERRITORY      8.78      5.76     10.95      6.25
+   BRUNEI           10.63      9.53      7.45     11.73
+   BULGARIA          1.35      1.78      1.56      1.38
+   BURKINA FASO      0.00      1.96      5.09      2.76
+   BURMA             0.21      2.73      8.90      4.77
+   CAMBODIA          0.84      1.72      4.70      7.21
+   CANADA            1.69      1.59      2.32      1.72
+   CAROLINE ISLANDS      0.77      3.85      0.42      1.23
+   CAYMAN ISLANDS      1.62      2.19      5.72      5.83
+   CENTRAL AFRICAN REPUBLIC      0.15      2.95      3.36      4.82
+   CHILE             0.76      0.51      0.32      0.87
+   CHINA             1.18      2.48      4.61      2.05
+   COCOS (KEELING) ISLANDS      4.06      0.76      3.01      1.82
+   COLOMBIA          2.18      4.95      5.18      5.23
+   COMOROS           0.42      2.26      4.73      2.20
+   COOK ISLANDS      2.78      3.95      5.91      5.39
+   CROATIA           3.00      2.49      2.08      3.72
+   CUBA              1.26      8.77     10.10      4.16
+   CYPRUS            2.32      0.97      0.14      0.96
+   CZECH REPUBLIC      2.26      1.55      2.74      1.90
+   DENMARK           2.42      1.19      2.10      2.18
+   DOMINICA          3.84      3.07      6.72      9.00
+   ECUADOR          12.68     11.15     10.32     13.72
+   ESTONIA           1.87      0.91      2.22      2.03
+   FALKLAND ISLANDS (ISLAS MALVINAS)      1.01      0.86      1.44      1.83
+   FIJI              2.37      3.85     10.57      6.44
+   FINLAND           1.75      1.07      2.38      2.08
+   FRANCE            1.85      1.81      1.51      2.76
+   FRENCH GUIANA     15.63     17.45      7.35      3.01
+   FRENCH POLYNESIA      3.43      4.06      5.51      4.20
+   FRENCH SOUTHERN AND ANTARCTIC LANDS      1.91      1.78      1.48      2.39
+   GABON             0.09      4.67      5.32      7.34
+   GEORGIA           1.80      2.12      1.87      2.38
+   GIBRALTAR         2.23      1.63      0.07      1.34
+   GREECE            2.41      1.16      0.44      1.35
+   GREENLAND         2.74      1.37      1.98      2.37
+   GRENADA           1.74      0.80      4.91      4.33
+   GUADELOUPE        2.76      3.83      5.40      6.49
+   GUAM              4.74      5.08      8.74     10.18
+   GUYANA            3.85      7.56      8.06      4.11
+   HONDURAS          4.02      2.04      4.82      7.50
+   HONG KONG         0.96      4.98      8.94      5.54
+   HUNGARY           1.70      1.60      2.19      2.13
+   INDONESIA        19.80     13.63     17.77     11.21
+   IRAN              1.22      1.00      0.24      0.74
+   IRAQ              0.65      0.82      0.00      0.37
+   IRELAND           3.24      2.66      2.96      3.49
+   ISRAEL            1.92      0.38      0.00      0.26
+   ITALY             1.58      1.63      1.15      2.26
+   JAMAICA           0.91      1.85      2.98      3.77
+   JAPAN             2.87      5.05      6.81      4.98
+   KIRIBATI          4.31      4.35      4.07      3.39
+   LIECHTENSTEIN      1.75      3.24      5.38      3.41
+   LITHUANIA         1.16      0.85      1.70      1.13
+   MACAU             0.90      5.39      9.65      5.76
+   MACEDONIA         1.54      1.93      1.41      1.57
+   MADAGASCAR        7.47      4.08     15.39     12.63
+   MALAYSIA          9.20      6.24      7.01     10.19
+   MALDIVES          1.08      2.31      1.56      1.81
+   MALTA             1.36      0.67      0.10      1.29
+   MARSHALL ISLANDS      6.60     11.62      7.85     12.00
+   MARTINIQUE        2.41      2.23      5.99      8.71
+   MAURITIUS         1.88      2.00      7.44      5.27
+   MAYOTTE           0.29      1.23      6.18      2.87
+   MEXICO            0.34      0.41      3.53      2.22
+   MICRONESIA, FEDERATED STATES OF     10.25     14.06     14.40     13.33
+   MIDWAY ISLANDS      1.47      4.63      0.76      1.55
+   MONTENEGRO        5.59      3.93      2.56      6.41
+   MOROCCO           0.91      0.76      0.10      0.57
+   NEPAL             0.85      2.36      9.63      6.14
+   NETHERLANDS       2.78      2.05      2.10      3.12
+   NEW CALEDONIA      3.51      2.32      6.21      5.03
+   NEW ZEALAND       4.16      4.01      4.06      3.60
+   NIGER             0.01      0.35      6.69      1.96
+   NORFOLK ISLAND      3.07      1.37      3.31      2.19
+   NORTHERN MARIANA ISLANDS      3.19      2.60      6.35      8.65
+   NORWAY            3.77      1.82      3.53      3.71
+   PAKISTAN          0.98      1.40      3.19      0.61
+   PALAU - TRUST TERRITORY OF THE PACIFIC ISLANDS     10.96     12.08     14.47     11.71
+   PHILIPPINES      13.93     10.25      8.41     12.02
+   POLAND            2.15      1.27      2.59      1.78
+   PORTUGAL          2.77      2.19      0.98      4.06
+   REUNION AND ASSOCIATED ISLANDS      1.75      1.80      8.07      4.59
+   ROMANIA           2.63      1.84      1.97      1.95
+   RUSSIA            0.91      1.02      2.11      1.55
+   SERBIA            1.76      1.86      2.13      2.12
+   SEYCHELLES        3.26      7.54     10.64      7.74
+   SINGAPORE         6.20      6.27      5.46      7.29
+   SLOVAKIA          2.45      1.69      2.56      2.30
+   SLOVENIA          4.34      3.52      4.33      6.31
+   SOLOMON ISLANDS      6.20      6.61     10.27      7.97
+   SOUTH AFRICA      3.13      3.67      3.36      4.40
+   SPAIN             1.76      1.52      0.71      2.31
+   SRI LANKA         6.27      5.64      2.53     10.48
+   ST. HELENA        6.02      4.69      3.98      5.72
+   ST. KITTS AND NEVIS      2.11      2.05      2.15      4.01
+   ST. LUCIA         3.09      1.68      6.50      6.61
+   ST. PIERRE AND MIQUELON      3.13      2.48      3.98      3.85
+   SURINAME          5.42      8.69      8.64      3.08
+   SVALBARD          1.17      1.38      1.18      1.65
+   SWEDEN            1.55      0.92      2.20      1.69
+   SWITZERLAND       2.82      2.80      3.35      3.82
+   TOGO              0.05      4.63      2.13      1.89
+   TOKELAU           6.65      7.95     14.32      5.40
+   TONGA             1.86      3.33      7.81      6.70
+   TRINIDAD AND TOBAGO      2.10      1.98      6.73      6.25
+   TUNISIA           0.91      0.75      0.17      0.64
+   TURKEY            2.65      1.98      0.90      1.64
+   TURKMENISTAN      0.41      2.22      0.11      0.39
+   TUVALU            6.12      6.00     11.47      6.12
+   UKRAINE           1.85      1.22      1.39      1.73
+   UNITED KINGDOM      3.08      2.25      2.01      3.48
+   UNITED STATES      2.30      2.54      2.54      2.01
+   URUGUAY           1.93      1.56      3.46      1.99
+   VANUATU          10.94     17.46     12.62     11.83
+   VIETNAM           2.64      3.84      7.35     10.22
+   WALLIS AND FUTUNA      6.17      6.21      8.24      6.35
+   WESTERN SAHARA      0.14      0.03      0.03      0.13
+   WESTERN SAMOA      3.66      5.96      9.68      5.51
+   YEMEN             0.00      0.01      0.08      0.04
+   (mm/day, reported days only)
+
+=== 3.B: precipitation ===
+   station-years with >= 300 reported days: 15448
+   wrote output/precip_seasonal.csv
+   560 (country, season) rows
+
+   82 of 140 countries have >= 3 stations and >= 1000 reported days
+
+   Top 10 WETTEST (average daily precipitation, reported days):
+     1. MICRONESIA, FEDERATED STATES OF  13.02 mm/day  (~ 4754 mm/yr)     4617 days,    5 stations
+     2. PHILIPPINES                   11.16 mm/day  (~ 4074 mm/yr)     6855 days,   15 stations
+     3. MARSHALL ISLANDS               9.56 mm/day  (~ 3489 mm/yr)     2423 days,    4 stations
+     4. MALAYSIA                       8.15 mm/day  (~ 2974 mm/yr)    20207 days,   20 stations
+     5. SOLOMON ISLANDS                7.76 mm/day  (~ 2831 mm/yr)     4164 days,    4 stations
+     6. BANGLADESH                     7.24 mm/day  (~ 2643 mm/yr)    18534 days,   35 stations
+     7. SURINAME                       6.50 mm/day  (~ 2373 mm/yr)     2658 days,    3 stations
+     8. SRI LANKA                      6.21 mm/day  (~ 2268 mm/yr)    12028 days,   21 stations
+     9. VIETNAM                        5.93 mm/day  (~ 2165 mm/yr)    18948 days,   25 stations
+    10. FIJI                           5.74 mm/day  (~ 2094 mm/yr)     8334 days,   10 stations
+
+   Top 10 DRIEST (average daily precipitation, reported days):
+     1. AZERBAIJAN                     0.29 mm/day  (~  105 mm/yr)     6097 days,    7 stations
+     2. IRAQ                           0.46 mm/day  (~  169 mm/yr)    21085 days,   31 stations
+     3. MOROCCO                        0.58 mm/day  (~  213 mm/yr)    20955 days,   21 stations
+     4. CHILE                          0.61 mm/day  (~  224 mm/yr)    20419 days,   23 stations
+     5. TUNISIA                        0.62 mm/day  (~  225 mm/yr)    27951 days,   28 stations
+     6. ISRAEL                         0.62 mm/day  (~  228 mm/yr)     1623 days,    4 stations
+     7. ALGERIA                        0.68 mm/day  (~  247 mm/yr)    34584 days,   50 stations
+     8. ARMENIA                        0.76 mm/day  (~  279 mm/yr)    14871 days,   18 stations
+     9. IRAN                           0.79 mm/day  (~  290 mm/yr)    87056 days,   89 stations
+    10. CYPRUS                         1.09 mm/day  (~  398 mm/yr)    14900 days,   14 stations
+
+SUMMARY: Wettest country (2022-2024, avg daily precipitation over reported days, >= 3 stations, station-years >= 300 reported days): MICRONESIA, FEDERATED STATES OF with 13.02 mm/day (4617 days, 5 stations)
+exit 0

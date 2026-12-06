@@ -1,0 +1,76 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 21:19:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 21:19:50 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 21:19:50 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 21:19:50 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+Input: data/gsod/*/*.csv
+Base rows: 11927166
+   malformed      0
+   missing_TEMP   0
+   missing_MAX    7987
+   missing_MIN    9447
+   missing_PRCP   951031
+   missing_WDSP   425502
+   missing_GUST   8755510
+   unreported_PRCP 3926783
+   synop_PRCP     2517
+   no_location    37699
+   unmapped_rows  17007
+
+=== 3.C: extreme events ===
+   heat readings rejected by the 3.A neighbour check: 630
+   wrote output/extremes_by_country.csv
+   687 (country, year) rows. Station-day totals, 2022-2024:
+      heat_days           132037
+      wind_days           289812
+      heavy_rain_days      49133
+      thunder_days        549215
+      snow_days           791264
+      hail_days            13362
+      tornado_days           752
+
+   Top 5 (country, year) by heat_days:
+        8231  UNITED STATES 2023
+        6518  UNITED STATES 2024
+        5851  UNITED STATES 2022
+        3790  ALGERIA 2022
+        3765  INDIA 2022
+
+   Top 5 (country, year) by heavy_rain_days:
+        3105  UNITED STATES 2024
+        2603  UNITED STATES 2023
+        2327  UNITED STATES 2022
+        1284  INDIA 2024
+        1280  CHINA 2024
+
+   Top 5 (country, year) by tornado_days:
+          50  UNITED STATES 2022
+          42  UNITED STATES 2023
+          36  UNITED STATES 2024
+          30  CAYMAN ISLANDS 2023
+          25  JAPAN 2022
+
+   Gust-factor check: 146 gusts >= 75 kn rejected (> 3x mean wind or mean wind unknown). Highest rejected:
+       106.1 kn  mean  26.2 kn  2023-01-25  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+       103.0 kn  mean  30.1 kn  2022-12-29  RIO GALLEGOS, AR                   ARGENTINA
+        99.1 kn  mean  29.3 kn  2023-01-31  TIREE, UK                          UNITED KINGDOM
+        96.9 kn  mean  28.1 kn  2022-10-01  CAPE DYER, CA                      CANADA
+        96.0 kn  mean  19.7 kn  2022-05-01  PIGGS PEAK, WZ                     SWAZILAND
+
+   Top 10 gusts (after the check):
+       107.2 kn =  198.5 km/h  mean  60.5 kn  2022-09-29  SNYDER ROCKS, AY                   ANTARCTICA
+        99.1 kn =  183.5 km/h  mean  58.2 kn  2022-02-18  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  58.7 kn  2022-02-20  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  69.9 kn  2023-02-03  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  60.0 kn  2024-01-31  HEIDRUN, NO                        NORWAY
+        99.1 kn =  183.5 km/h  mean  65.9 kn  2024-02-29  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  38.2 kn  2022-01-17  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  50.8 kn  2022-03-06  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  55.4 kn  2022-04-19  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  54.2 kn  2022-05-06  PIGGS PEAK, WZ                     SWAZILAND
+
+SUMMARY: Highest wind gust (2022-2024): 107.2 kn = 198.5 km/h at SNYDER ROCKS, AY (ANTARCTICA) on 2022-09-29
+exit 0

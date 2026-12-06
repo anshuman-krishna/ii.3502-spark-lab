@@ -1,0 +1,11 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/06 01:06:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/06 01:06:29 INFO SparkContext: Running Spark version 4.3.0
+26/12/06 01:06:29 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/06 01:06:29 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+   cached rows with precipitation: 7046835
+
+BONUS RESULT (dfcache): 560 rows; wettest (Spark SQL): MICRONESIA, FEDERATED STATES OF 13.02 mm/day (4617 days, 5 stations)
+BONUS METRICS: {'mode': 'dfcache', 'input': 'data/gsod/*/*.csv', 'seconds': 264.5, 'jobs': 20, 'stages': 20, 'tasks': 22370, 'input_mb': 3077.8, 'shuffle_read_mb': 102.1, 'shuffle_write_mb': 102.1}

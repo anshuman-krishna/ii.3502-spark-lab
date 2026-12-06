@@ -1,0 +1,183 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 23:37:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 23:37:47 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 23:37:47 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 23:37:47 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+Input: data/gsod/2022/*.csv,data/gsod/2023/*.csv   master: spark://localhost:7077   parallelism: 2   persist: True
+Base rows: 8007728
+   gsod_base        cached partitions 16/16  memory 238.99 MB  disk   0.00 MB
+
+=== 3.A part 2: trends, rankings, outputs ===
+   wrote output/e4/normal/temp_monthly.csv
+   wrote output/e4/normal/temp_yearly_trend.csv
+   stations with a valid mean in all 2 years (2022-2023): 9554
+
+   138 countries with >= 3 complete stations
+
+   Top 10 largest WARMING slope (C/year):
+     1. PERU                          +1.451   (20 stations)
+     2. ECUADOR                       +1.410   (15 stations)
+     3. CANADA                        +1.335   (782 stations)
+     4. PARAGUAY                      +1.231   (15 stations)
+     5. BELARUS                       +1.108   (15 stations)
+     6. PANAMA                        +1.076   (5 stations)
+     7. UKRAINE                       +1.033   (4 stations)
+     8. MOLDOVA                       +1.033   (17 stations)
+     9. KOREA, NORTH                  +1.032   (27 stations)
+    10. EL SALVADOR                   +1.032   (5 stations)
+
+   Top 10 largest COOLING slope (C/year):
+     1. ANGOLA                        -1.196   (4 stations)
+     2. NEW CALEDONIA                 -1.078   (4 stations)
+     3. NORWAY                        -0.653   (59 stations)
+     4. SWEDEN                        -0.627   (42 stations)
+     5. VANUATU                       -0.622   (4 stations)
+     6. PAPUA NEW GUINEA              -0.438   (3 stations)
+     7. ANTARCTICA                    -0.404   (37 stations)
+     8. IRAQ                          -0.376   (19 stations)
+     9. SWITZERLAND                   -0.293   (139 stations)
+    10. PAKISTAN                      -0.268   (42 stations)
+
+   Mean temperature per year (complete stations only):
+      2023  13.480 C   (3441814 station-days)
+      2022  13.011 C   (3444637 station-days)
+
+   Neighbour check: 12332 readings >= 45 C, 393 NOT confirmed by a nearby station -> excluded
+      rejected  56.0 C  2022-06-26  STEVEN A BEAN MUNICIPAL, ME US     UNITED STATES
+      rejected  55.0 C  2022-02-11  SITEKI, WZ                         SWAZILAND
+      rejected  54.4 C  2023-06-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.9 C  2022-08-07  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  53.9 C  2023-05-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.0 C  2023-06-13  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  52.2 C  2022-07-30  QUANTICO MCAS, VA US               UNITED STATES
+      rejected  52.0 C  2023-08-27  HURGHADA INTERNATIONAL, EG         EGYPT
+      rejected  51.7 C  2022-08-06  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  51.7 C  2023-07-22  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+
+   Top 10 daily MAX (hottest day per station):
+     1.   53.0 C  2022-08-05  ABADAN, IR                         IRAN
+     2.   52.6 C  2022-08-04  BASRAH INTERNATIONAL, IZ           IRAQ
+     3.   52.3 C  2022-08-05  ABDALY, KU                         KUWAIT
+     4.   52.1 C  2022-06-06  JAHRA, KU                          KUWAIT
+     5.   52.1 C  2022-08-07  SULAIBIYA, KU                      KUWAIT
+     6.   52.0 C  2023-08-24  BASRAH AIRPORT, IZ                 IRAQ
+     7.   52.0 C  2023-08-02  AGHAJARI, IR                       IRAN
+     8.   51.8 C  2022-08-05  AMARAH, IZ                         IRAQ
+     9.   51.6 C  2022-08-05  SABRIYAH, KU                       KUWAIT
+    10.   51.6 C  2022-08-04  RAFAEI, IZ                         IRAQ
+   wrote output/e4/normal/top_max_temp_stations.csv
+
+=== 3.B: precipitation ===
+   station-years with >= 300 reported days: 10392
+   wrote output/e4/normal/precip_seasonal.csv
+   520 (country, season) rows
+
+   75 of 130 countries have >= 3 stations and >= 1000 reported days
+
+   Top 10 WETTEST (average daily precipitation, reported days):
+     1. MICRONESIA, FEDERATED STATES OF  13.78 mm/day  (~ 5031 mm/yr)     3215 days,    5 stations
+     2. PHILIPPINES                   11.16 mm/day  (~ 4072 mm/yr)     5924 days,   14 stations
+     3. MARSHALL ISLANDS               9.55 mm/day  (~ 3484 mm/yr)     2091 days,    4 stations
+     4. MALAYSIA                       8.28 mm/day  (~ 3022 mm/yr)    13435 days,   20 stations
+     5. SOLOMON ISLANDS                7.79 mm/day  (~ 2843 mm/yr)     2790 days,    4 stations
+     6. SURINAME                       7.01 mm/day  (~ 2560 mm/yr)     1700 days,    3 stations
+     7. BANGLADESH                     6.51 mm/day  (~ 2378 mm/yr)     7334 days,   24 stations
+     8. SRI LANKA                      6.21 mm/day  (~ 2268 mm/yr)    12028 days,   21 stations
+     9. VIETNAM                        5.85 mm/day  (~ 2134 mm/yr)    13804 days,   25 stations
+    10. FIJI                           5.46 mm/day  (~ 1994 mm/yr)     5232 days,    9 stations
+
+   Top 10 DRIEST (average daily precipitation, reported days):
+     1. AZERBAIJAN                     0.26 mm/day  (~   96 mm/yr)     4216 days,    7 stations
+     2. IRAQ                           0.47 mm/day  (~  171 mm/yr)    11092 days,   19 stations
+     3. TUNISIA                        0.58 mm/day  (~  211 mm/yr)    19597 days,   28 stations
+     4. MOROCCO                        0.59 mm/day  (~  217 mm/yr)    13929 days,   21 stations
+     5. ALGERIA                        0.63 mm/day  (~  230 mm/yr)    28846 days,   46 stations
+     6. CHILE                          0.64 mm/day  (~  232 mm/yr)    15464 days,   23 stations
+     7. IRAN                           0.75 mm/day  (~  272 mm/yr)    56027 days,   77 stations
+     8. ISRAEL                         0.79 mm/day  (~  288 mm/yr)     1281 days,    4 stations
+     9. MALDIVES                       0.94 mm/day  (~  345 mm/yr)     1340 days,    4 stations
+    10. CYPRUS                         1.02 mm/day  (~  374 mm/yr)    10004 days,   14 stations
+
+=== 3.C: extreme events ===
+   heat readings rejected by the 3.A neighbour check: 393
+   wrote output/e4/normal/extremes_by_country.csv
+   457 (country, year) rows. Station-day totals, 2022-2024:
+      heat_days            84778
+      wind_days           191686
+      heavy_rain_days      31911
+      thunder_days        373439
+      snow_days           554157
+      hail_days             8859
+      tornado_days           546
+
+   Top 5 (country, year) by heat_days:
+        8231  UNITED STATES 2023
+        5851  UNITED STATES 2022
+        3790  ALGERIA 2022
+        3765  INDIA 2022
+        3529  ALGERIA 2023
+
+   Top 5 (country, year) by heavy_rain_days:
+        2603  UNITED STATES 2023
+        2327  UNITED STATES 2022
+        1239  AUSTRALIA 2022
+        1137  INDIA 2022
+        1105  INDIA 2023
+
+   Top 5 (country, year) by tornado_days:
+          50  UNITED STATES 2022
+          42  UNITED STATES 2023
+          30  CAYMAN ISLANDS 2023
+          25  JAPAN 2022
+          24  CAYMAN ISLANDS 2022
+
+   Gust-factor check: 102 gusts >= 75 kn rejected (> 3x mean wind or mean wind unknown). Highest rejected:
+       106.1 kn  mean  26.2 kn  2023-01-25  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+       103.0 kn  mean  30.1 kn  2022-12-29  RIO GALLEGOS, AR                   ARGENTINA
+        99.1 kn  mean  29.3 kn  2023-01-31  TIREE, UK                          UNITED KINGDOM
+        96.9 kn  mean  28.1 kn  2022-10-01  CAPE DYER, CA                      CANADA
+        96.0 kn  mean  19.7 kn  2022-05-01  PIGGS PEAK, WZ                     SWAZILAND
+
+   Top 10 gusts (after the check):
+       107.2 kn =  198.5 km/h  mean  60.5 kn  2022-09-29  SNYDER ROCKS, AY                   ANTARCTICA
+        99.1 kn =  183.5 km/h  mean  58.2 kn  2022-02-18  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  58.7 kn  2022-02-20  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  69.9 kn  2023-02-03  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  38.2 kn  2022-01-17  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  50.8 kn  2022-03-06  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  55.4 kn  2022-04-19  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  54.2 kn  2022-05-06  PIGGS PEAK, WZ                     SWAZILAND
+        96.9 kn =  179.5 km/h  mean  72.0 kn  2022-12-01  MOUNT WASHINGTON, NH US            UNITED STATES
+        96.9 kn =  179.5 km/h  mean  59.2 kn  2022-12-23  MOUNT WASHINGTON, NH US            UNITED STATES
+
+=== summary.txt ===
+   GSOD climate summary - input: data/gsod/2022/*.csv,data/gsod/2023/*.csv
+   
+   Warmest year (2022-2023, 9554 stations present all years): 2023 with mean 13.48 C
+   Wettest country (2022-2024, avg daily precipitation over reported days, >= 3 stations, station-years >= 300 reported days): MICRONESIA, FEDERATED STATES OF with 13.78 mm/day (3215 days, 5 stations)
+   Highest wind gust (2022-2024): 107.2 kn = 198.5 km/h at SNYDER ROCKS, AY (ANTARCTICA) on 2022-09-29
+   wrote output/e4/normal/summary.txt
+
+=== accumulators at the end ===
+   malformed                   0
+   missing_TEMP                0
+   missing_MAX              5425
+   missing_MIN              6213
+   missing_PRCP           631889
+   missing_WDSP           287999
+   missing_GUST          5930150
+   unreported_PRCP       2615045
+   synop_PRCP               1447
+   no_location             25718
+   unmapped_rows            9360
+
+=== timings ===
+   build_base (read + clean + cache)      222.2 s
+   3.A temperature                        128.0 s
+   3.B precipitation                       31.9 s
+   3.C extremes                            59.5 s
+   TOTAL                                  445.3 s
+TIMING_TOTAL 445.3

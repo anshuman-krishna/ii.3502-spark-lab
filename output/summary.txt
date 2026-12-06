@@ -1,0 +1,5 @@
+GSOD climate summary - input: data/gsod/*/*.csv
+
+Warmest year (2022-2024, 9116 stations present all years): 2024 with mean 13.79 C
+Wettest country (2022-2024, avg daily precipitation over reported days, >= 3 stations, station-years >= 300 reported days): MICRONESIA, FEDERATED STATES OF with 13.02 mm/day (4617 days, 5 stations)
+Highest wind gust (2022-2024): 107.2 kn = 198.5 km/h at SNYDER ROCKS, AY (ANTARCTICA) on 2022-09-29

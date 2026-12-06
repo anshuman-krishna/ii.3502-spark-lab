@@ -1,0 +1,162 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 23:55:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 23:55:07 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 23:55:07 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 23:55:07 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+Input: data/gsod/2022/*.csv   master: local[*]   parallelism: 4   persist: True
+Base rows: 3982389
+   gsod_base        cached partitions 16/16  memory 119.04 MB  disk   0.00 MB
+
+=== 3.A part 2: trends, rankings, outputs ===
+   wrote output/caching/persist/temp_monthly.csv
+   wrote output/caching/persist/temp_yearly_trend.csv
+   stations with a valid mean in all 1 years (2022-2022): 10189
+
+   0 countries with >= 3 complete stations
+
+   Top 10 largest WARMING slope (C/year):
+
+   Top 10 largest COOLING slope (C/year):
+
+   Mean temperature per year (complete stations only):
+      2022  12.939 C   (3665722 station-days)
+
+   Neighbour check: 6388 readings >= 45 C, 186 NOT confirmed by a nearby station -> excluded
+      rejected  56.0 C  2022-06-26  STEVEN A BEAN MUNICIPAL, ME US     UNITED STATES
+      rejected  55.0 C  2022-02-11  SITEKI, WZ                         SWAZILAND
+      rejected  53.9 C  2022-08-07  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  52.2 C  2022-07-30  QUANTICO MCAS, VA US               UNITED STATES
+      rejected  51.7 C  2022-08-06  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  51.5 C  2022-05-05  ALPHA BURNS, WY US                 UNITED STATES
+      rejected  51.0 C  2022-07-19  SITEKI, WZ                         SWAZILAND
+      rejected  50.3 C  2022-10-03  RUSTENBURG, SF                     SOUTH AFRICA
+      rejected  50.1 C  2022-06-14  BISHA, SA                          SAUDI ARABIA
+      rejected  50.0 C  2022-06-17  DJIBOUTI AMBOULI, DJ               DJIBOUTI
+
+   Top 10 daily MAX (hottest day per station):
+     1.   53.0 C  2022-08-05  ABADAN, IR                         IRAN
+     2.   52.6 C  2022-08-04  BASRAH INTERNATIONAL, IZ           IRAQ
+     3.   52.3 C  2022-08-05  ABDALY, KU                         KUWAIT
+     4.   52.1 C  2022-06-06  JAHRA, KU                          KUWAIT
+     5.   52.1 C  2022-08-07  SULAIBIYA, KU                      KUWAIT
+     6.   51.8 C  2022-08-05  AMARAH, IZ                         IRAQ
+     7.   51.8 C  2022-08-09  BASRAH AIRPORT, IZ                 IRAQ
+     8.   51.6 C  2022-08-05  SABRIYAH, KU                       KUWAIT
+     9.   51.6 C  2022-08-04  RAFAEI, IZ                         IRAQ
+    10.   51.6 C  2022-08-09  SAFI ABAD DEZFUL, IR               IRAN
+   wrote output/caching/persist/top_max_temp_stations.csv
+
+=== 3.B: precipitation ===
+   station-years with >= 300 reported days: 5272
+   wrote output/caching/persist/precip_seasonal.csv
+   488 (country, season) rows
+
+   70 of 122 countries have >= 3 stations and >= 1000 reported days
+
+   Top 10 WETTEST (average daily precipitation, reported days):
+     1. MICRONESIA, FEDERATED STATES OF  14.23 mm/day  (~ 5195 mm/yr)     1786 days,    5 stations
+     2. PHILIPPINES                   11.85 mm/day  (~ 4324 mm/yr)     4061 days,   13 stations
+     3. MARSHALL ISLANDS              10.02 mm/day  (~ 3657 mm/yr)     1408 days,    4 stations
+     4. MALAYSIA                       8.71 mm/day  (~ 3178 mm/yr)     6344 days,   18 stations
+     5. SURINAME                       7.16 mm/day  (~ 2612 mm/yr)     1072 days,    3 stations
+     6. SOLOMON ISLANDS                7.15 mm/day  (~ 2609 mm/yr)     1390 days,    4 stations
+     7. VIETNAM                        6.20 mm/day  (~ 2263 mm/yr)     8460 days,   25 stations
+     8. FIJI                           6.16 mm/day  (~ 2247 mm/yr)     2454 days,    7 stations
+     9. COLOMBIA                       6.11 mm/day  (~ 2230 mm/yr)     3709 days,   11 stations
+    10. NEW CALEDONIA                  5.82 mm/day  (~ 2124 mm/yr)     1432 days,    4 stations
+
+   Top 10 DRIEST (average daily precipitation, reported days):
+     1. AZERBAIJAN                     0.24 mm/day  (~   89 mm/yr)     2291 days,    7 stations
+     2. IRAQ                           0.34 mm/day  (~  123 mm/yr)     5728 days,   18 stations
+     3. TUNISIA                        0.47 mm/day  (~  172 mm/yr)     9996 days,   28 stations
+     4. ALGERIA                        0.66 mm/day  (~  240 mm/yr)    12608 days,   36 stations
+     5. IRAN                           0.68 mm/day  (~  247 mm/yr)    28005 days,   77 stations
+     6. MOROCCO                        0.69 mm/day  (~  253 mm/yr)     6425 days,   18 stations
+     7. CHILE                          0.87 mm/day  (~  316 mm/yr)     7664 days,   22 stations
+     8. ARMENIA                        0.94 mm/day  (~  343 mm/yr)     4139 days,   12 stations
+     9. MALDIVES                       0.94 mm/day  (~  345 mm/yr)     1340 days,    4 stations
+    10. CYPRUS                         0.98 mm/day  (~  359 mm/yr)     5042 days,   14 stations
+
+=== 3.C: extreme events ===
+   heat readings rejected by the 3.A neighbour check: 186
+   wrote output/caching/persist/extremes_by_country.csv
+   228 (country, year) rows. Station-day totals, 2022-2024:
+      heat_days            40348
+      wind_days           102868
+      heavy_rain_days      16215
+      thunder_days        181938
+      snow_days           285854
+      hail_days             4507
+      tornado_days           290
+
+   Top 5 (country, year) by heat_days:
+        5851  UNITED STATES 2022
+        3790  ALGERIA 2022
+        3765  INDIA 2022
+        3264  IRAQ 2022
+        2550  IRAN 2022
+
+   Top 5 (country, year) by heavy_rain_days:
+        2327  UNITED STATES 2022
+        1239  AUSTRALIA 2022
+        1137  INDIA 2022
+        1094  CHINA 2022
+        1032  JAPAN 2022
+
+   Top 5 (country, year) by tornado_days:
+          50  UNITED STATES 2022
+          25  JAPAN 2022
+          24  CAYMAN ISLANDS 2022
+          22  ITALY 2022
+          13  BAHAMAS THE 2022
+
+   Gust-factor check: 60 gusts >= 75 kn rejected (> 3x mean wind or mean wind unknown). Highest rejected:
+       103.0 kn  mean  30.1 kn  2022-12-29  RIO GALLEGOS, AR                   ARGENTINA
+        96.9 kn  mean  28.1 kn  2022-10-01  CAPE DYER, CA                      CANADA
+        96.0 kn  mean  19.7 kn  2022-05-01  PIGGS PEAK, WZ                     SWAZILAND
+        96.0 kn  mean  29.4 kn  2022-09-28  FORT MYERS SW FLORIDA REGIONAL AIRPORT, FL US UNITED STATES
+        95.0 kn  mean  23.0 kn  2022-05-09  PIGGS PEAK, WZ                     SWAZILAND
+
+   Top 10 gusts (after the check):
+       107.2 kn =  198.5 km/h  mean  60.5 kn  2022-09-29  SNYDER ROCKS, AY                   ANTARCTICA
+        99.1 kn =  183.5 km/h  mean  58.2 kn  2022-02-18  MOUNT WASHINGTON, NH US            UNITED STATES
+        99.1 kn =  183.5 km/h  mean  58.7 kn  2022-02-20  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  38.2 kn  2022-01-17  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  50.8 kn  2022-03-06  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  55.4 kn  2022-04-19  MOUNT WASHINGTON, NH US            UNITED STATES
+        97.9 kn =  181.3 km/h  mean  54.2 kn  2022-05-06  PIGGS PEAK, WZ                     SWAZILAND
+        96.9 kn =  179.5 km/h  mean  72.0 kn  2022-12-01  MOUNT WASHINGTON, NH US            UNITED STATES
+        96.9 kn =  179.5 km/h  mean  59.2 kn  2022-12-23  MOUNT WASHINGTON, NH US            UNITED STATES
+        96.0 kn =  177.8 km/h  mean  69.6 kn  2022-04-02  MOUNT WASHINGTON, NH US            UNITED STATES
+
+=== summary.txt ===
+   GSOD climate summary - input: data/gsod/2022/*.csv
+   
+   Warmest year (2022-2022, 10189 stations present all years): 2022 with mean 12.94 C
+   Wettest country (2022-2024, avg daily precipitation over reported days, >= 3 stations, station-years >= 300 reported days): MICRONESIA, FEDERATED STATES OF with 14.23 mm/day (1786 days, 5 stations)
+   Highest wind gust (2022-2024): 107.2 kn = 198.5 km/h at SNYDER ROCKS, AY (ANTARCTICA) on 2022-09-29
+   wrote output/caching/persist/summary.txt
+
+=== accumulators at the end ===
+   malformed                   0
+   missing_TEMP                0
+   missing_MAX              3222
+   missing_MIN              3143
+   missing_PRCP           306956
+   missing_WDSP           146599
+   missing_GUST          2963079
+   unreported_PRCP       1274581
+   synop_PRCP                635
+   no_location             12310
+   unmapped_rows            4980
+
+=== timings ===
+   build_base (read + clean + cache)      105.3 s
+   3.A temperature                         66.1 s
+   3.B precipitation                       16.7 s
+   3.C extremes                            29.0 s
+   TOTAL                                  219.0 s
+TIMING_TOTAL 219.0

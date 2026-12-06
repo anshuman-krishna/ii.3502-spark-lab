@@ -1,0 +1,71 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 22:30:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 22:30:25 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 22:30:25 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 22:30:25 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+E1 run R4_2y_localall: input data/gsod/2022/*.csv,data/gsod/2023/*.csv  master local[*]  cores 4
+
+=== 3.A part 2: trends, rankings, outputs ===
+   wrote output/e1/temp_monthly.csv
+   wrote output/e1/temp_yearly_trend.csv
+   stations with a valid mean in all 2 years (2022-2023): 9554
+
+   138 countries with >= 3 complete stations
+
+   Top 10 largest WARMING slope (C/year):
+     1. PERU                          +1.451   (20 stations)
+     2. ECUADOR                       +1.410   (15 stations)
+     3. CANADA                        +1.335   (782 stations)
+     4. PARAGUAY                      +1.231   (15 stations)
+     5. BELARUS                       +1.108   (15 stations)
+     6. PANAMA                        +1.076   (5 stations)
+     7. UKRAINE                       +1.033   (4 stations)
+     8. MOLDOVA                       +1.033   (17 stations)
+     9. KOREA, NORTH                  +1.032   (27 stations)
+    10. EL SALVADOR                   +1.032   (5 stations)
+
+   Top 10 largest COOLING slope (C/year):
+     1. ANGOLA                        -1.196   (4 stations)
+     2. NEW CALEDONIA                 -1.078   (4 stations)
+     3. NORWAY                        -0.653   (59 stations)
+     4. SWEDEN                        -0.627   (42 stations)
+     5. VANUATU                       -0.622   (4 stations)
+     6. PAPUA NEW GUINEA              -0.438   (3 stations)
+     7. ANTARCTICA                    -0.404   (37 stations)
+     8. IRAQ                          -0.376   (19 stations)
+     9. SWITZERLAND                   -0.293   (139 stations)
+    10. PAKISTAN                      -0.268   (42 stations)
+
+   Mean temperature per year (complete stations only):
+      2023  13.480 C   (3441814 station-days)
+      2022  13.011 C   (3444637 station-days)
+
+   Neighbour check: 12332 readings >= 45 C, 393 NOT confirmed by a nearby station -> excluded
+      rejected  56.0 C  2022-06-26  STEVEN A BEAN MUNICIPAL, ME US     UNITED STATES
+      rejected  55.0 C  2022-02-11  SITEKI, WZ                         SWAZILAND
+      rejected  54.4 C  2023-06-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.9 C  2022-08-07  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  53.9 C  2023-05-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.0 C  2023-06-13  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  52.2 C  2022-07-30  QUANTICO MCAS, VA US               UNITED STATES
+      rejected  52.0 C  2023-08-27  HURGHADA INTERNATIONAL, EG         EGYPT
+      rejected  51.7 C  2022-08-06  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  51.7 C  2023-07-22  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+
+   Top 10 daily MAX (hottest day per station):
+     1.   53.0 C  2022-08-05  ABADAN, IR                         IRAN
+     2.   52.6 C  2022-08-04  BASRAH INTERNATIONAL, IZ           IRAQ
+     3.   52.3 C  2022-08-05  ABDALY, KU                         KUWAIT
+     4.   52.1 C  2022-06-06  JAHRA, KU                          KUWAIT
+     5.   52.1 C  2022-08-07  SULAIBIYA, KU                      KUWAIT
+     6.   52.0 C  2023-08-24  BASRAH AIRPORT, IZ                 IRAQ
+     7.   52.0 C  2023-08-02  AGHAJARI, IR                       IRAN
+     8.   51.8 C  2022-08-05  AMARAH, IZ                         IRAQ
+     9.   51.6 C  2022-08-05  SABRIYAH, KU                       KUWAIT
+    10.   51.6 C  2022-08-04  RAFAEI, IZ                         IRAQ
+   wrote output/e1/top_max_temp_stations.csv
+
+E1 RESULT: {'run': 'R4_2y_localall', 'input': 'data/gsod/2022/*.csv,data/gsod/2023/*.csv', 'master': 'local[*]', 'cores': 4, 'rows': 8007728, 'build_s': 204.2, 'analysis_s': 112.3, 'total_s': 316.5, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 5213.3, 'shuffle_read_mb': 31.6, 'shuffle_write_mb': 23.4}

@@ -1,0 +1,27 @@
+=== 1/7 full main.py with persist (regenerates output/ + validation_report.txt) (23:07:38)
+TIMING_TOTAL 715.7
+=== 2/7 bonus: 3.B as RDD (full data) (23:19:45)
+BONUS METRICS: {'mode': 'rdd', 'input': 'data/gsod/*/*.csv', 'seconds': 351.2, 'jobs': 7, 'stages': 13, 'tasks': 193, 'input_mb': 4204.6, 'shuffle_read_mb': 0.7, 'shuffle_write_mb': 0.7}
+=== 3/7 bonus: 3.B as DataFrame / SQL (full data) (23:25:51)
+BONUS METRICS: {'mode': 'df', 'input': 'data/gsod/*/*.csv', 'seconds': 667.9, 'jobs': 26, 'stages': 26, 'tasks': 24650, 'input_mb': 11118.2, 'shuffle_read_mb': 137.5, 'shuffle_write_mb': 137.5}
+=== 4/7 E4 fault tolerance (2022-2023, standalone 1 master + 2 workers) (23:37:19)
+TIMING_TOTAL 445.3
+E4 KILL 23:49:42: 4 jobs done, stage 13 running 5 tasks -> kill -9 worker 2 (pid 25637)
+  after kill: worker worker-20261205233734-192.168.1.163-53397 DEAD
+  after kill: worker worker-20261205233731-192.168.1.163-53394 ALIVE
+TIMING_TOTAL 573.5
+  extremes_by_country.csv        IDENTICAL  md5 af0f6dd56f1a55ff55350a7531a44f11
+  precip_seasonal.csv            IDENTICAL  md5 c277fd5f2c0b2b790d7946d699febbfd
+  summary.txt                    IDENTICAL  md5 c2b1c4315db8be3e72d3232bc2541ea3
+  temp_monthly.csv               IDENTICAL  md5 fccc1db50cf679d7c76d9e33d7274515
+  temp_yearly_trend.csv          IDENTICAL  md5 eadb0aef4694cd322cccf286c547be4d
+  top_max_temp_stations.csv      IDENTICAL  md5 4c8ce6d45f9800ac1a008705158ed1b5
+E4 RESULT: all outputs 100% identical
+=== 5/7 caching: 2022 WITH persist (23:55:02)
+TIMING_TOTAL 219.0
+=== 6/7 caching: 2022 WITHOUT persist (slow: every action re-reads the CSVs) (23:58:49)
+TIMING_TOTAL 2509.2
+caching: outputs identical with and without persist
+=== 7/7 E1 again (the first run's event logs were deleted by mistake; also shows repeatability) (00:40:47)
+5
+=== done (01:05:46)

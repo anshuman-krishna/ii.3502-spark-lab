@@ -1,0 +1,84 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 20:32:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 20:32:03 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 20:32:03 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 20:32:03 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+26/12/05 20:32:06 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+
+Input: data/gsod/*/*.csv
+Base rows: 11927166
+   malformed      0
+   missing_TEMP   0
+   missing_MAX    7987
+   missing_MIN    9447
+   missing_PRCP   951031
+   missing_WDSP   425502
+   missing_GUST   8755510
+   no_location    37699
+   unmapped_rows  17007
+
+=== 3.A part 2: trends, rankings, outputs ===
+   wrote output/temp_monthly.csv
+   wrote output/temp_yearly_trend.csv
+   stations with a valid mean in all 3 years: 9116
+
+   137 countries with >= 3 complete stations
+
+   Top 10 largest WARMING slope (C/year):
+     1. SYRIA                         +0.896   (3 stations)
+     2. KOREA, NORTH                  +0.847   (27 stations)
+     3. BELARUS                       +0.838   (16 stations)
+     4. LITHUANIA                     +0.810   (10 stations)
+     5. UKRAINE                       +0.796   (4 stations)
+     6. MACEDONIA                     +0.770   (15 stations)
+     7. KOREA, SOUTH                  +0.754   (61 stations)
+     8. CANADA                        +0.750   (707 stations)
+     9. LATVIA                        +0.719   (25 stations)
+    10. EGYPT                         +0.711   (20 stations)
+
+   Top 10 largest COOLING slope (C/year):
+     1. ANGOLA                        -0.510   (4 stations)
+     2. ANTARCTICA                    -0.433   (34 stations)
+     3. ICELAND                       -0.304   (18 stations)
+     4. FRANCE                        -0.277   (160 stations)
+     5. URUGUAY                       -0.268   (8 stations)
+     6. NEW ZEALAND                   -0.229   (49 stations)
+     7. NEW CALEDONIA                 -0.216   (4 stations)
+     8. KYRGYZSTAN                    -0.181   (9 stations)
+     9. TURKMENISTAN                  -0.109   (23 stations)
+    10. SPAIN                         -0.109   (78 stations)
+
+   Mean temperature per year (complete stations only):
+      2024  13.789 C   (3222344 station-days)
+      2023  13.491 C   (3289405 station-days)
+      2022  13.031 C   (3290295 station-days)
+
+   Neighbour check: 20764 readings >= 45 C, 630 NOT confirmed by a nearby station -> excluded
+      rejected  56.0 C  2024-08-17  SCOTTSBORO MUNICIPAL AIRPORT WORD FIELD, AL US UNITED STATES
+      rejected  56.0 C  2024-08-18  SCOTTSBORO MUNICIPAL AIRPORT WORD FIELD, AL US UNITED STATES
+      rejected  56.0 C  2022-06-26  STEVEN A BEAN MUNICIPAL, ME US     UNITED STATES
+      rejected  55.4 C  2024-03-04  COFFEE BAY, SF                     SOUTH AFRICA
+      rejected  55.0 C  2022-02-11  SITEKI, WZ                         SWAZILAND
+      rejected  54.7 C  2024-10-25  COFFEE BAY, SF                     SOUTH AFRICA
+      rejected  54.4 C  2023-06-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.9 C  2022-08-07  FORT WORTH NAS, TX US              UNITED STATES
+      rejected  53.9 C  2023-05-16  ST GEORGE ISLAND AIRPORT, AK US    UNITED STATES
+      rejected  53.6 C  2024-12-10  THABAZIMBI, SF                     SOUTH AFRICA
+
+   Top 10 daily MAX (hottest day per station):
+     1.   53.0 C  2022-08-05  ABADAN, IR                         IRAN
+     2.   52.6 C  2022-08-04  BASRAH INTERNATIONAL, IZ           IRAQ
+     3.   52.3 C  2022-08-05  ABDALY, KU                         KUWAIT
+     4.   52.1 C  2022-06-06  JAHRA, KU                          KUWAIT
+     5.   52.1 C  2022-08-07  SULAIBIYA, KU                      KUWAIT
+     6.   52.0 C  2023-08-24  BASRAH AIRPORT, IZ                 IRAQ
+     7.   52.0 C  2023-08-02  AGHAJARI, IR                       IRAN
+     8.   52.0 C  2024-05-26  SHAHBAZ AB, PK                     PAKISTAN
+     9.   51.8 C  2022-08-05  AMARAH, IZ                         IRAQ
+    10.   51.6 C  2022-08-05  SABRIYAH, KU                       KUWAIT
+   wrote output/top_max_temp_stations.csv
+
+SUMMARY: Warmest year (2022-2024, 9116 stations present all years): 2024 with mean 13.79 C
+exit 0

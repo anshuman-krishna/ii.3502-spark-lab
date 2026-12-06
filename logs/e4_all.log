@@ -1,0 +1,24 @@
+starting org.apache.spark.deploy.master.Master, logging to /Users/orlandokodjo/spark-lab5-run/logs/spark-orlandokodjo-org.apache.spark.deploy.master.Master-1-Orlandos-MBP.lan.out
+starting org.apache.spark.deploy.worker.Worker, logging to /Users/orlandokodjo/spark-lab5-run/logs/spark-orlandokodjo-org.apache.spark.deploy.worker.Worker-1-Orlandos-MBP.lan.out
+starting org.apache.spark.deploy.worker.Worker, logging to /Users/orlandokodjo/spark-lab5-run/logs/spark-orlandokodjo-org.apache.spark.deploy.worker.Worker-2-Orlandos-MBP.lan.out
+Master spark://localhost:7077 - ALIVE
+  worker worker-20261205233734-192.168.1.163-53397 ALIVE 2 cores 2048 MB
+  worker worker-20261205233731-192.168.1.163-53394 ALIVE 2 cores 2048 MB
+=== normal run (23:37:43)
+TIMING_TOTAL 445.3
+=== fault run (23:45:17)
+E4 KILL 23:49:42: 4 jobs done, stage 13 running 5 tasks -> kill -9 worker 2 (pid 25637)
+  after kill: worker worker-20261205233734-192.168.1.163-53397 DEAD
+  after kill: worker worker-20261205233731-192.168.1.163-53394 ALIVE
+TIMING_TOTAL 573.5
+Comparing output/e4/normal and output/e4/fault:
+  extremes_by_country.csv        IDENTICAL  md5 af0f6dd56f1a55ff55350a7531a44f11
+  precip_seasonal.csv            IDENTICAL  md5 c277fd5f2c0b2b790d7946d699febbfd
+  summary.txt                    IDENTICAL  md5 c2b1c4315db8be3e72d3232bc2541ea3
+  temp_monthly.csv               IDENTICAL  md5 fccc1db50cf679d7c76d9e33d7274515
+  temp_yearly_trend.csv          IDENTICAL  md5 eadb0aef4694cd322cccf286c547be4d
+  top_max_temp_stations.csv      IDENTICAL  md5 4c8ce6d45f9800ac1a008705158ed1b5
+E4 RESULT: all outputs 100% identical
+stopping org.apache.spark.deploy.worker.Worker
+no org.apache.spark.deploy.worker.Worker to stop
+stopping org.apache.spark.deploy.master.Master

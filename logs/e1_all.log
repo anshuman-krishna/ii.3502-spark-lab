@@ -1,0 +1,17 @@
+=== R1_2022_local1  master=local[1]  input=data/gsod/2022/*.csv  (00:40:47)
+E1 RESULT: {'run': 'R1_2022_local1', 'input': 'data/gsod/2022/*.csv', 'master': 'local[1]', 'cores': 1, 'rows': 3982389, 'build_s': 197.0, 'analysis_s': 109.0, 'total_s': 306.0, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 2595.7, 'shuffle_read_mb': 17.8, 'shuffle_write_mb': 12.9}
+=== R2_2022_local2  master=local[2]  input=data/gsod/2022/*.csv  (00:46:08)
+E1 RESULT: {'run': 'R2_2022_local2', 'input': 'data/gsod/2022/*.csv', 'master': 'local[2]', 'cores': 2, 'rows': 3982389, 'build_s': 120.3, 'analysis_s': 63.7, 'total_s': 184.0, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 2595.7, 'shuffle_read_mb': 17.8, 'shuffle_write_mb': 12.9}
+=== R3_2022_local4  master=local[4]  input=data/gsod/2022/*.csv  (00:49:25)
+E1 RESULT: {'run': 'R3_2022_local4', 'input': 'data/gsod/2022/*.csv', 'master': 'local[4]', 'cores': 4, 'rows': 3982389, 'build_s': 106.0, 'analysis_s': 64.5, 'total_s': 170.5, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 2595.7, 'shuffle_read_mb': 17.8, 'shuffle_write_mb': 12.9}
+=== R4_2y_localall  master=local[*]  input=data/gsod/2022/*.csv,data/gsod/2023/*.csv  (00:52:26)
+E1 RESULT: {'run': 'R4_2y_localall', 'input': 'data/gsod/2022/*.csv,data/gsod/2023/*.csv', 'master': 'local[*]', 'cores': 4, 'rows': 8007728, 'build_s': 202.9, 'analysis_s': 112.9, 'total_s': 315.8, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 5213.3, 'shuffle_read_mb': 31.6, 'shuffle_write_mb': 23.4}
+=== R5_3y_localall  master=local[*]  input=data/gsod/*/*.csv  (00:57:53)
+E1 RESULT: {'run': 'R5_3y_localall', 'input': 'data/gsod/*/*.csv', 'master': 'local[*]', 'cores': 4, 'rows': 11927166, 'build_s': 300.4, 'analysis_s': 162.1, 'total_s': 462.6, 'jobs': 16, 'stages': 38, 'tasks': 835, 'input_mb': 7768.5, 'shuffle_read_mb': 45.2, 'shuffle_write_mb': 34.1}
+=== done (01:05:46)
+run,input,master,cores,rows,build_s,analysis_s,total_s,jobs,stages,tasks,input_mb,shuffle_read_mb,shuffle_write_mb
+R1_2022_local1,data/gsod/2022/*.csv,local[1],1,3982389,197.0,109.0,306.0,16,38,835,2595.7,17.8,12.9
+R2_2022_local2,data/gsod/2022/*.csv,local[2],2,3982389,120.3,63.7,184.0,16,38,835,2595.7,17.8,12.9
+R3_2022_local4,data/gsod/2022/*.csv,local[4],4,3982389,106.0,64.5,170.5,16,38,835,2595.7,17.8,12.9
+R4_2y_localall,"data/gsod/2022/*.csv,data/gsod/2023/*.csv",local[*],4,8007728,202.9,112.9,315.8,16,38,835,5213.3,31.6,23.4
+R5_3y_localall,data/gsod/*/*.csv,local[*],4,11927166,300.4,162.1,462.6,16,38,835,7768.5,45.2,34.1

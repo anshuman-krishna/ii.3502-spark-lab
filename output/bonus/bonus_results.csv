@@ -1,0 +1,4 @@
+mode,input,seconds,jobs,stages,tasks,input_mb,shuffle_read_mb,shuffle_write_mb
+rdd,data/gsod/*/*.csv,351.2,7,13,193,4204.6,0.7,0.7
+df,data/gsod/*/*.csv,667.9,26,26,24650,11118.2,137.5,137.5
+dfcache,data/gsod/*/*.csv,264.5,20,20,22370,3077.8,102.1,102.1

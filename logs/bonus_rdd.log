@@ -1,0 +1,41 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/05 23:19:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 23:19:51 INFO SparkContext: Running Spark version 4.3.0
+26/12/05 23:19:51 INFO SparkContext: OS info Mac OS X, 13.7.8, x86_64
+26/12/05 23:19:51 INFO SparkContext: Java version 21.0.11+10-b1163.116
+Setting Spark log level to "WARN".
+
+=== 3.B: precipitation ===
+   station-years with >= 300 reported days: 15448
+   wrote output/bonus/rdd/precip_seasonal.csv
+   560 (country, season) rows
+
+   82 of 140 countries have >= 3 stations and >= 1000 reported days
+
+   Top 10 WETTEST (average daily precipitation, reported days):
+     1. MICRONESIA, FEDERATED STATES OF  13.02 mm/day  (~ 4754 mm/yr)     4617 days,    5 stations
+     2. PHILIPPINES                   11.16 mm/day  (~ 4074 mm/yr)     6855 days,   15 stations
+     3. MARSHALL ISLANDS               9.56 mm/day  (~ 3489 mm/yr)     2423 days,    4 stations
+     4. MALAYSIA                       8.15 mm/day  (~ 2974 mm/yr)    20207 days,   20 stations
+     5. SOLOMON ISLANDS                7.76 mm/day  (~ 2831 mm/yr)     4164 days,    4 stations
+     6. BANGLADESH                     7.24 mm/day  (~ 2643 mm/yr)    18534 days,   35 stations
+     7. SURINAME                       6.50 mm/day  (~ 2373 mm/yr)     2658 days,    3 stations
+     8. SRI LANKA                      6.21 mm/day  (~ 2268 mm/yr)    12028 days,   21 stations
+     9. VIETNAM                        5.93 mm/day  (~ 2165 mm/yr)    18948 days,   25 stations
+    10. FIJI                           5.74 mm/day  (~ 2094 mm/yr)     8334 days,   10 stations
+
+   Top 10 DRIEST (average daily precipitation, reported days):
+     1. AZERBAIJAN                     0.29 mm/day  (~  105 mm/yr)     6097 days,    7 stations
+     2. IRAQ                           0.46 mm/day  (~  169 mm/yr)    21085 days,   31 stations
+     3. MOROCCO                        0.58 mm/day  (~  213 mm/yr)    20955 days,   21 stations
+     4. CHILE                          0.61 mm/day  (~  224 mm/yr)    20419 days,   23 stations
+     5. TUNISIA                        0.62 mm/day  (~  225 mm/yr)    27951 days,   28 stations
+     6. ISRAEL                         0.62 mm/day  (~  228 mm/yr)     1623 days,    4 stations
+     7. ALGERIA                        0.68 mm/day  (~  247 mm/yr)    34584 days,   50 stations
+     8. ARMENIA                        0.76 mm/day  (~  279 mm/yr)    14871 days,   18 stations
+     9. IRAN                           0.79 mm/day  (~  290 mm/yr)    87056 days,   89 stations
+    10. CYPRUS                         1.09 mm/day  (~  398 mm/yr)    14900 days,   14 stations
+
+BONUS RESULT (rdd): Wettest country (2022-2024, avg daily precipitation over reported days, >= 3 stations, station-years >= 300 reported days): MICRONESIA, FEDERATED STATES OF with 13.02 mm/day (4617 days, 5 stations)
+BONUS METRICS: {'mode': 'rdd', 'input': 'data/gsod/*/*.csv', 'seconds': 351.2, 'jobs': 7, 'stages': 13, 'tasks': 193, 'input_mb': 4204.6, 'shuffle_read_mb': 0.7, 'shuffle_write_mb': 0.7}
