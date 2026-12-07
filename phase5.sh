@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Phase 5 chain: all long runs ONE AFTER THE OTHER (never in parallel: the timings
-# would be distorted). Keep the Mac idle. Progress: logs/phase5.log
+# phase 5 chain: all long runs one after the other (parallel runs would distort the timings)
+# keep the machine idle. progress: logs/phase5.log
 cd "$(dirname "$0")"
 EV="--conf spark.eventLog.enabled=true --conf spark.eventLog.dir=logs/spark-events"
-BLOCKS="--conf spark.eventLog.logBlockUpdates.enabled=true"   # Storage tab in the History Server
+BLOCKS="--conf spark.eventLog.logBlockUpdates.enabled=true"   # storage tab in the history server
 step() { echo "=== $1 ($(date +%H:%M:%S))"; }
 
 step "1/7 full main.py with persist (regenerates output/ + validation_report.txt)"

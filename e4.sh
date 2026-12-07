@@ -1,17 +1,15 @@
 #!/usr/bin/env bash
-# Experiment E4 - Fault tolerance on a Spark Standalone cluster (1 master + 2 workers).
+# experiment e4: fault tolerance on a spark standalone cluster (1 master + 2 workers)
 #
-#   ./e4.sh start                 start the cluster  (Master UI: http://localhost:8080)
+#   ./e4.sh start                 start the cluster  (master ui: http://localhost:8080)
 #   ./e4.sh normal [input]        normal run         -> output/e4/normal/
 #   ./e4.sh fault  [input]        run + kill -9 worker 2 during a running stage -> output/e4/fault/
 #   ./e4.sh compare               prove the two outputs are byte-for-byte identical
 #   ./e4.sh stop                  stop the cluster
 #   ./e4.sh all [input]           all of the above (input default: 2022-2023)
 #
-# Machine: 2 physical cores / 4 threads, 8 GB -> each worker gets 2 cores and 2 GB,
-# each executor 1 GB, the driver 2 GB.
-# Spark's sbin scripts break on paths with spaces, so they run through the symlink
-# ~/spark-lab5 (see history.sh). Event logs -> logs/spark-events (History Server).
+# machine: 2 cores / 4 threads, 8 gb -> each worker 2 cores + 2 gb, executors 1 gb, driver 2 gb
+# sbin scripts break on paths with spaces, so they run through the symlink ~/spark-lab5
 cd "$(dirname "$0")"
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 export SPARK_HOME="$HOME/spark-lab5"
@@ -22,7 +20,7 @@ MASTER_URL="spark://localhost:7077"
 INPUT_DEFAULT="data/gsod/2022/*.csv,data/gsod/2023/*.csv"
 mkdir -p "$SPARK_LOG_DIR" "$SPARK_PID_DIR" "$SPARK_WORKER_DIR" logs/spark-events output/e4
 
-start() {
+start() {  # master + 2 workers (2 cores, 2 gb each), then print their state
   "$SPARK_HOME/sbin/start-master.sh"
   sleep 5
   SPARK_WORKER_INSTANCES=2 SPARK_WORKER_CORES=2 SPARK_WORKER_MEMORY=2g \
@@ -37,15 +35,14 @@ stop() {
   "$SPARK_HOME/sbin/stop-master.sh"
 }
 
-submit() {  # submit <out_dir> <input>
+submit() {  # submit <out_dir> <input>: main.py on the cluster, outputs to <out_dir>
   MASTER="$MASTER_URL" ./run.sh --driver-memory 2g --executor-memory 1g \
     --conf spark.eventLog.enabled=true --conf spark.eventLog.dir=logs/spark-events \
     main.py "$2" --no-validation "--out=$1"
 }
 
 killer() {
-  # Wait until the base is cached and a later job has a stage with RUNNING tasks
-  # (i.e. "while a stage is actively running"), then kill -9 worker 2.
+  # wait until 3+ jobs are done and a stage has running tasks, then kill -9 worker 2
   local pidfile="$SPARK_PID_DIR/spark-$USER-org.apache.spark.deploy.worker.Worker-2.pid"
   while :; do
     sleep 3
@@ -73,7 +70,7 @@ except Exception: print("0 -1 0")')
   done
 }
 
-compare() {
+compare() {  # cmp every output file of the normal and the fault run
   echo "Comparing output/e4/normal and output/e4/fault:"
   for f in output/e4/normal/*; do
     g="output/e4/fault/$(basename "$f")"

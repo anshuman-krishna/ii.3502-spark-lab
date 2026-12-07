@@ -1,14 +1,9 @@
 """
-Summarise Spark event logs (logs/spark-events/*), the files the History Server reads.
-Plain Python, no Spark needed:
-
-    python3 eventlog_summary.py              # every run
-    python3 eventlog_summary.py E4           # only runs whose app name contains "E4"/"e4"
-
-Per run: duration, jobs, stages (+ re-attempts), tasks, failed tasks by reason,
-executors added/removed, and the build stage's summed task time (used in E1).
-Spark 4 writes each log as a FOLDER eventlog_v2_<app-id>/ with zstd-compressed
-files, so they are decompressed with the `zstd` command.
+summarise spark event logs (logs/spark-events/*), the files the history server reads. plain python.
+    python3 eventlog_summary.py        # every run
+    python3 eventlog_summary.py E4     # only runs whose app name contains "e4"
+per run: duration, jobs, stages (+ re-attempts), tasks, failed tasks by reason, executors removed.
+spark 4 writes each log as a folder of zstd files, decompressed with the `zstd` command.
 """
 import glob
 import json
@@ -20,6 +15,7 @@ LOG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "spar
 
 
 def events(folder):
+    """yield every json event of one run (decompressing .zstd files)."""
     for f in sorted(glob.glob(os.path.join(folder, "events_*"))):
         data = subprocess.run(["zstd", "-dc", f], capture_output=True).stdout if f.endswith(".zstd") \
             else open(f, "rb").read()
@@ -28,6 +24,7 @@ def events(folder):
 
 
 def summarise(folder):
+    """count jobs, stages, re-attempts, tasks, failure reasons and executor changes for one run."""
     s = {"name": "?", "start": 0, "end": 0, "jobs": 0, "stages": 0, "reattempts": 0, "tasks": 0,
          "failed": {}, "exec_added": 0, "exec_removed": [], "first_stage_task_s": 0.0}
     first_stage = None
@@ -59,6 +56,7 @@ def summarise(folder):
 
 
 def main():
+    """print one summary block per run (optionally filtered by app name)."""
     wanted = sys.argv[1].lower() if len(sys.argv) > 1 else ""
     for folder in sorted(glob.glob(os.path.join(LOG_DIR, "*"))):
         s = summarise(folder)

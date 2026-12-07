@@ -1,15 +1,6 @@
 """
-Phase 4 - Validation checks (the plan's mandatory list), on the shared base RDD.
-
-Called from main.py:  run(sc, base, acc) -> list of report lines
-(also written to output/validation_report.txt).
-
-  1. Plausible ranges   (min/max per field, MIN <= TEMP <= MAX)
-  2. Coverage           (first/last date and number of dates per year)
-  3. Hemisphere         (Southern Hemisphere countries warmest in Dec-Feb)
-  4. Known stations     (yearly means of Paris, Lisbon, Oslo vs climate normals)
-  5. Country mapping    (unmapped codes, 5 random station -> country checks)
-  6. Data-quality counters (the accumulators)
+validation checks on the shared base rdd. called from main.py: run(sc, base, acc) -> report lines.
+  1 ranges, 2 coverage, 3 hemisphere, 4 known stations, 5 country mapping, 6 accumulators
 """
 import datetime as dt
 
@@ -19,16 +10,15 @@ from pipeline import (STATION, NAME, COUNTRY, DATE, YEAR, SEASON,
 
 YEARS = (2022, 2023, 2024)
 
-# Plausible physical limits (world records: -89.2 C Vostok, 56.7 C Death Valley).
+# physical limits (world records: -89.2 c vostok, 56.7 c death valley)
 TEMP_LIMITS_C = (-90.0, 57.0)
-# GSOD computes TEMP (mean) and MAX/MIN from different reports, so tiny
-# inconsistencies are normal; only count violations larger than this.
+# temp, max, min come from different reports, so allow small inconsistencies
 ORDER_TOLERANCE_C = 0.5
 
 SOUTHERN = ("AUSTRALIA", "ARGENTINA", "SOUTH AFRICA", "NEW ZEALAND", "CHILE")
 NORTHERN = ("FRANCE", "CANADA", "JAPAN")
 
-# Approximate 1991-2020 annual mean temperatures (cite a source in the report).
+# approximate 1991-2020 annual mean temperatures
 KNOWN_STATIONS = {
     "07156099999": ("PARIS MONTSOURIS", 12.5),
     "08536099999": ("LISBOA", 17.4),
@@ -37,8 +27,7 @@ KNOWN_STATIONS = {
 
 
 def check_ranges(base, out):
-    """1) min/max per field in ONE pass each: RDD.stats() returns a StatCounter
-    (count, mean, stdev, min, max) computed with a single aggregate."""
+    """1) min/max/mean per field with stats() (one pass each), and min <= temp <= max."""
     out.append("1. PLAUSIBLE RANGES")
     fields = (("TEMP", TEMP_C, "C"), ("MAX", MAX_C, "C"), ("MIN", MIN_C, "C"),
               ("PRCP", PRCP_MM, "mm"), ("GUST", GUST_KN, "kn"))
@@ -60,13 +49,11 @@ def check_ranges(base, out):
                f"{bad} of {n} rows violate it ({100 * bad / n:.3f}%)")
 
 
-LOW_COVERAGE_SHARE = 0.5   # a date is "under-reported" if < 50% of the median station count
+LOW_COVERAGE_SHARE = 0.5   # a date is under-reported if < 50% of the median station count
 
 
 def check_coverage(base, out):
-    """2) Per year: first/last date, dates present, and UNDER-REPORTED dates.
-    Counting stations per date (not just whether a date exists) matters: in 2024,
-    11 dates exist but only ~20-30% of stations reported on them."""
+    """2) per year: first/last date, missing dates, and dates with too few reporting stations."""
     out.append("2. COVERAGE & COMPLETENESS")
     per_date = (base.map(lambda r: ((r[YEAR], r[DATE]), 1))
                     .reduceByKey(lambda a, b: a + b)
@@ -93,7 +80,7 @@ def check_coverage(base, out):
 
 
 def check_hemisphere(base, out):
-    """3) Warmest season per country: Dec-Feb must be warmest in the south."""
+    """3) warmest season per country must be summer (dec-feb in the south, jun-aug in the north)."""
     out.append("3. HEMISPHERE CHECK (warmest season by mean TEMP)")
     wanted = set(SOUTHERN + NORTHERN)
     avg = (base.filter(lambda r: r[COUNTRY] in wanted and r[TEMP_C] is not None)
@@ -106,14 +93,14 @@ def check_hemisphere(base, out):
         if not seasons:
             continue
         warmest = max(seasons, key=seasons.get)
-        # Our seasons are already flipped for lat < 0, so "Summer" = Dec-Feb in the south.
+        # seasons are already swapped for lat < 0, so "Summer" = dec-feb in the south
         months = "Dec-Feb" if country in SOUTHERN else "Jun-Aug"
         out.append(f"   {country:<13} warmest = {warmest:<6} ({seasons[warmest]:5.1f} C)  "
                    f"expected Summer = {months}: {'OK' if warmest == 'Summer' else 'CHECK'}")
 
 
 def check_known_stations(base, out):
-    """4) Yearly means of well-known stations vs approximate climate normals."""
+    """4) yearly means of paris, lisbon, oslo vs approximate climate normals."""
     out.append("4. KNOWN STATIONS vs CLIMATE NORMALS (approx. 1991-2020)")
     ids = set(KNOWN_STATIONS)
     rows = sorted(yearly_averages(base.filter(lambda r: r[STATION] in ids)).collect())
@@ -124,7 +111,7 @@ def check_known_stations(base, out):
 
 
 def check_mapping(base, acc, out):
-    """5) Unmapped country codes + 5 random station -> country mappings."""
+    """5) unmapped country codes, and 5 random station -> country mappings (seed 42) to check by hand."""
     out.append("5. COUNTRY MAPPING")
     stations = base.map(lambda r: (r[STATION], r[NAME], r[COUNTRY])).distinct().cache()
     unmapped = stations.filter(lambda t: t[2] is None).collect()
@@ -142,7 +129,7 @@ def check_mapping(base, acc, out):
 
 
 def check_counters(acc, out):
-    """6) The accumulators (counted exactly once thanks to persist in build_base)."""
+    """6) the accumulators (exact, because build_base persists and counts once)."""
     out.append("6. DATA-QUALITY COUNTERS (accumulators)")
     for name, a in acc.items():
         out.append(f"   {name:<16} {a.value:>10}")
@@ -151,6 +138,7 @@ def check_counters(acc, out):
 
 
 def run(sc, base, acc):
+    """run all 6 checks, return the report lines (main.py writes validation_report.txt)."""
     out = ["VALIDATION REPORT", ""]
     for check in (check_ranges, check_coverage, check_hemisphere, check_known_stations):
         check(base, out)

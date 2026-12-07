@@ -1,11 +1,7 @@
 """
-Experiment E1 - Scalability. One run = build_base + Analysis 3.A, then the
-metrics of every stage are read from Spark's REST API and appended as one row
-to output/e1/e1_results.csv.
-
+experiment e1 (scalability): one run = build_base + analysis 3.a, then stage metrics from the
+spark rest api appended as one row to output/e1/e1_results.csv. normally started by e1.sh.
     MASTER="local[2]" ./run.sh e1_scalability.py <run_label> <input_glob>
-
-Normally started by e1.sh, which does the 5 runs of the plan in sequence.
 """
 import csv
 import json
@@ -26,10 +22,8 @@ COLUMNS = ("run", "input", "master", "cores", "rows", "build_s", "analysis_s", "
 
 
 def spark_metrics(sc):
-    """Read what the Spark UI shows (Jobs / Stages tabs) through its REST API:
-    http://localhost:4040/api/v1/applications/<app-id>/stages
-    Only COMPLETE stages count: a stage whose input was already cached or shuffled
-    is SKIPPED and runs no tasks."""
+    """jobs, stages, tasks, input and shuffle mb from the rest api (same numbers as the stages tab).
+    only complete stages count: skipped stages (cached or shuffle reused) run no tasks."""
     api = f"{sc.uiWebUrl}/api/v1/applications/{sc.applicationId}"
     stages = json.load(urllib.request.urlopen(api + "/stages"))
     jobs = json.load(urllib.request.urlopen(api + "/jobs"))
@@ -43,6 +37,7 @@ def spark_metrics(sc):
 
 
 def main():
+    """time build_base and 3.a separately, then append the metrics row."""
     label, path = sys.argv[1], sys.argv[2]
     sc = SparkContext(appName=f"E1-{label}")
     sc.setLogLevel("ERROR")
@@ -53,7 +48,7 @@ def main():
     base, _ = build_base(sc, path)
     rows = base.count()
     build_s = time.time() - t0
-    pipeline.OUTPUT_DIR = "output/e1"   # don't overwrite the real results in output/
+    pipeline.OUTPUT_DIR = "output/e1"   # never overwrite the real results in output/
 
     t1 = time.time()
     analysis_temp.run(sc, base)

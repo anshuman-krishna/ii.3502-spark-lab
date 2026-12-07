@@ -1,16 +1,8 @@
 """
-Analysis 3.B - Precipitation (PySpark RDD API).
-
-    ./run.sh analysis_precip.py                        # dev subset, 3 years
+analysis 3.b: precipitation (seasonal average per country, wettest country).
+    ./run.sh analysis_precip.py                        # dev subset
     ./run.sh analysis_precip.py "data/gsod/*/*.csv"    # full data
-
-  - Average daily precipitation per (country, season)   -> precip_seasonal.csv
-  - Wettest country over all seasons and years          -> summary line
-
-All averages are over REPORTED days only: days with PRCP = 99.99 (missing),
-flagged I/H, or with a SYNOP-code artefact (see pipeline.py) are excluded,
-NOT counted as 0 mm. And only station-years with >= MIN_REPORTED_DAYS_YEAR
-reported days are used (see complete_station_years).
+averages use reported days only: missing (99.99), flag I/H and synop artefacts are excluded, not 0 mm.
 """
 import sys
 
@@ -19,17 +11,11 @@ from pyspark import SparkContext
 from pipeline import (DEV_INPUT, build_base, print_accumulators, save_csv, year_span,
                       STATION, COUNTRY, YEAR, SEASON, PRCP_MM)
 
-# A station-year only counts if precipitation was reported on enough days.
-# Many stations report ONLY wet days (dry days are flagged I = "not reported"),
-# so an average over their reported days is really an average over WET days:
-# India came out at ~3,600 mm/yr (real ~1,100), Nigeria ~4,200 (real ~1,150).
-# Tested 1/60/120/180/240/300: only 300 brings known countries close to their
-# climate normals (Portugal 843 vs ~850, UK 1114 vs ~1150, USA 853 vs ~750-850).
-# Same rule as for temperature (MIN_DAYS_YEAR = 300 in analysis_temp.py).
+# a station-year counts only with >= 300 reported days (wet-days-only reporters inflate averages)
+# tested 1/60/120/180/240/300: only 300 brings portugal, uk, usa close to their climate normals
 MIN_REPORTED_DAYS_YEAR = 300
 
-# The wettest-country ranking only considers countries with enough data,
-# so a single station on a rainy island can't win.
+# wettest-country ranking: enough stations and days, so one rainy island station can't win
 MIN_STATIONS_COUNTRY = 3
 MIN_DAYS_COUNTRY = 1000      # reported days, all seasons and years together
 TOP_N = 10
@@ -37,13 +23,12 @@ SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Autumn": 3}
 
 
 def add_pairs(a, b):
-    """Combine two (sum, count) pairs."""
+    """(sum, count) + (sum, count)."""
     return (a[0] + b[0], a[1] + b[1])
 
 
 def complete_station_years(base):
-    """Set of (station, year) with >= MIN_REPORTED_DAYS_YEAR reported PRCP days.
-    Small (one entry per station-year) -> collected to the driver, then broadcast."""
+    """set of (station, year) with >= MIN_REPORTED_DAYS_YEAR reported days (small: collected, then broadcast)."""
     return set(base.filter(lambda r: r[PRCP_MM] is not None)
                    .map(lambda r: ((r[STATION], r[YEAR]), 1))
                    .reduceByKey(lambda a, b: a + b)
@@ -53,15 +38,13 @@ def complete_station_years(base):
 
 
 def reported_precip(base, good):
-    """Rows with a real precipitation value and a known country, from complete
-    station-years only. good = broadcast set from complete_station_years."""
+    """rows with a real prcp value, a known country, and a complete station-year (good = broadcast set)."""
     return base.filter(lambda r: r[PRCP_MM] is not None and r[COUNTRY] is not None
                        and (r[STATION], r[YEAR]) in good.value)
 
 
 def seasonal_averages(base, good):
-    """((country, season), (avg_daily_mm, n_days)).
-    Key = (country, season), value = (mm_sum, days) -> reduceByKey -> divide."""
+    """((country, season), (avg_daily_mm, n_days)) via (sum, count) + reduceByKey."""
     return (reported_precip(base, good)
             .map(lambda r: ((r[COUNTRY], r[SEASON]), (r[PRCP_MM], 1)))
             .reduceByKey(add_pairs)
@@ -70,9 +53,7 @@ def seasonal_averages(base, good):
 
 def country_totals(base, good):
     """(country, (avg_daily_mm, n_days, n_stations)) over all seasons and years.
-
-    n_stations: distinct stations that reported precipitation at least once.
-    Computed with distinct() on (country, station), then counted per country."""
+    n_stations = distinct (country, station) pairs counted per country."""
     reported = reported_precip(base, good)
     per_country = (reported.map(lambda r: (r[COUNTRY], (r[PRCP_MM], 1)))
                            .reduceByKey(add_pairs))
@@ -85,7 +66,7 @@ def country_totals(base, good):
 
 
 def run(sc, base):
-    """Run Analysis 3.B, write precip_seasonal.csv, return lines for summary.txt."""
+    """analysis 3.b: writes precip_seasonal.csv, returns the wettest-country line for summary.txt."""
     print("\n=== 3.B: precipitation ===")
     good = sc.broadcast(complete_station_years(base))
     print(f"   station-years with >= {MIN_REPORTED_DAYS_YEAR} reported days: {len(good.value)}")
@@ -98,7 +79,7 @@ def run(sc, base):
              "precip_seasonal.csv")
     print(f"   {seasonal.count()} (country, season) rows")
 
-    # 2) Wettest country (with minimum stations / days)
+    # 2) wettest country (minimum stations and days)
     totals = country_totals(base, good).collect()
     eligible = [(c, v) for c, v in totals
                 if v[2] >= MIN_STATIONS_COUNTRY and v[1] >= MIN_DAYS_COUNTRY]
@@ -111,7 +92,7 @@ def run(sc, base):
             print(f"   {i:>3}. {country:<28} {avg:6.2f} mm/day  (~{avg * 365:5.0f} mm/yr)"
                   f"  {n:>7} days, {n_st:>4} stations")
 
-    if not ranked:   # tiny test inputs: no country meets the thresholds
+    if not ranked:   # tiny inputs: no country meets the thresholds
         return [f"Wettest country ({year_span(base)}): no country with >= {MIN_STATIONS_COUNTRY} "
                 f"stations and >= {MIN_DAYS_COUNTRY} reported days"]
     country, (avg, n, n_st) = ranked[0]
@@ -122,7 +103,7 @@ def run(sc, base):
 
 
 def demo(sc, base):
-    """Sanity checks on the dev subset: season patterns we know."""
+    """demo: seasonal table per country (mm/day) to eyeball known patterns."""
     print("\n=== 3.B demo: seasonal pattern per country ===")
     good = sc.broadcast(complete_station_years(base))
     table = dict(seasonal_averages(base, good).collect())

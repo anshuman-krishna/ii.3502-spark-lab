@@ -1,23 +1,10 @@
 """
-Bonus - Analysis 3.B (seasonal precipitation) with DataFrames / Spark SQL,
-compared with the RDD version.
-
-    ./run.sh bonus_precip.py df  "data/gsod/*/*.csv"   # DataFrame / SQL version, nothing cached
-    ./run.sh bonus_precip.py dfcache "data/gsod/*/*.csv" # same, cleaned DataFrame cached once
-    ./run.sh bonus_precip.py rdd "data/gsod/*/*.csv"   # RDD version (build_base + 3.B)
-
-Both append one row (time + shuffle metrics from the Spark REST API) to
-output/bonus/bonus_results.csv and write precip_seasonal.csv to
-output/bonus/<df|rdd>/, so the two outputs can be compared.
-The DF version also writes its physical plan (explain(True)) to output/bonus/explain.txt.
-
-The DataFrame version applies EXACTLY the same rules as the RDD pipeline
-(pipeline.py + analysis_precip.py):
-  - rows without LATITUDE dropped; PRCP 99.99 / empty = missing
-  - PRCP flag I or H = missing; 3.90-3.93 in (SYNOP artefact) = missing
-  - inches -> mm; season flipped south of the equator; country = last 2 letters of NAME
-  - station-years with >= 300 reported days only; averages over reported days
-...but with built-in column functions only: NO Python code runs per row.
+bonus: analysis 3.b with dataframes / spark sql, compared with the rdd version.
+    ./run.sh bonus_precip.py df      "data/gsod/*/*.csv"   # dataframe + sql, nothing cached
+    ./run.sh bonus_precip.py dfcache "data/gsod/*/*.csv"   # same, cleaned dataframe cached once
+    ./run.sh bonus_precip.py rdd     "data/gsod/*/*.csv"   # rdd version (build_base + 3.b)
+each run appends time + shuffle metrics to output/bonus/bonus_results.csv and writes
+output/bonus/<mode>/precip_seasonal.csv. same cleaning rules as the rdd code, built-in functions only.
 """
 import contextlib
 import csv
@@ -38,12 +25,12 @@ RESULTS = f"{OUT}/bonus_results.csv"
 
 
 def load_precip_df(spark, path):
-    """CSV -> DataFrame with (station, year, season, country, prcp_mm), PRCP cleaned.
-    Every column is read as a STRING (values are padded: " 0.01"), then trimmed and cast."""
+    """csv -> dataframe (station, year, season, fips, prcp_mm, country) with prcp cleaned like pipeline.py.
+    every column is read as a string, then trimmed and cast."""
     raw = (spark.read
-                .option("header", True)          # skips the header line of EVERY file
+                .option("header", True)          # skips the header of every file
                 .option("mode", "DROPMALFORMED")
-                .csv(path.split(",")))           # same comma-separated globs as the RDD version
+                .csv(path.split(",")))           # same comma-separated globs as the rdd version
     countries = spark.createDataFrame(list(pipeline.load_country_map().items()),
                                       ["fips", "country"])
     t = lambda c: F.trim(F.col(c))
@@ -64,12 +51,12 @@ def load_precip_df(spark, path):
                       .alias("season"),
                      F.when(last_word.rlike("^[A-Z]{2}$"), last_word).alias("fips"),
                      F.when(prcp_ok, prcp_in * 25.4).alias("prcp_mm")))
-    # countries is tiny -> Catalyst chooses a BROADCAST hash join (like our broadcast dict)
+    # countries is tiny -> catalyst picks a broadcast hash join (like our broadcast dict)
     return df.join(countries, "fips", "left")
 
 
 def seasonal_df(df):
-    """DataFrame API: same result as analysis_precip.seasonal_averages."""
+    """dataframe api version of analysis_precip.seasonal_averages; also registers the "reported" view."""
     reported = df.filter(F.col("prcp_mm").isNotNull())
     good = (reported.groupBy("station", "year").count()
                     .filter(F.col("count") >= MIN_REPORTED_DAYS_YEAR)
@@ -81,6 +68,7 @@ def seasonal_df(df):
     return rep, seasonal
 
 
+# wettest country in spark sql, same thresholds as the rdd version
 WETTEST_SQL = f"""
     SELECT country, AVG(prcp_mm) AS avg_mm, COUNT(*) AS n_days,
            COUNT(DISTINCT station) AS n_stations
@@ -92,6 +80,7 @@ WETTEST_SQL = f"""
 
 
 def write_csv(rows, folder):
+    """write precip_seasonal.csv with plain python (the result is small)."""
     os.makedirs(folder, exist_ok=True)
     with open(f"{folder}/precip_seasonal.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -100,9 +89,8 @@ def write_csv(rows, folder):
 
 
 def run_df(spark, path, cache=False):
-    """cache=False: every query (seasonal, station-year filter, SQL) re-reads the CSVs.
-    cache=True: the cleaned rows with a precipitation value are cached ONCE (like
-    the RDD version's persisted base), so the CSVs are read a single time."""
+    """dataframe run. cache=False re-reads the csvs for every query; cache=True caches the cleaned rows once.
+    saves the explain(True) plan to output/bonus/explain_<mode>.txt."""
     df = load_precip_df(spark, path)
     if cache:
         df = df.filter(F.col("prcp_mm").isNotNull()).cache()
@@ -124,6 +112,7 @@ def run_df(spark, path, cache=False):
 
 
 def run_rdd(spark, path):
+    """rdd run: build_base + analysis_precip.run, output to output/bonus/rdd/."""
     import analysis_precip
     sc = spark.sparkContext
     base, _ = pipeline.build_base(sc, path)
@@ -132,6 +121,7 @@ def run_rdd(spark, path):
 
 
 def main():
+    """run one mode (df, dfcache or rdd), time it, append the metrics row."""
     mode, path = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else pipeline.DEV_INPUT
     spark = SparkSession.builder.appName(f"bonus-3B-{mode}").getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")

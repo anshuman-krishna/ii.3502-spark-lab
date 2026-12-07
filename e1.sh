@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Experiment E1: the plan's 5 runs, one after the other (never in parallel,
-# so they don't compete for the 4 cores). Close other apps while it runs.
-#   ./e1.sh            -> appends 5 rows to output/e1/e1_results.csv (~30-40 min)
-# Each run also writes a Spark event log to logs/spark-events/, so it can be
-# replayed later in the History Server for screenshots (see STUDY_NOTES.md).
+# experiment e1: the 5 runs, one after the other (never in parallel, so they don't share cores)
+#   ./e1.sh  -> appends 5 rows to output/e1/e1_results.csv (~30-40 min)
+# each run also writes an event log to logs/spark-events/ for the history server
 cd "$(dirname "$0")"
 mkdir -p logs/spark-events output/e1
-# Relative path on purpose: the project path contains spaces, which a file:// URI rejects.
+# relative path on purpose: the project path has spaces, which a file:// uri rejects
 EVENTS="--conf spark.eventLog.enabled=true --conf spark.eventLog.dir=logs/spark-events"
 
 run() {  # run <label> <master> <input>

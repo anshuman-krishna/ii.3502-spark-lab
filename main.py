@@ -1,23 +1,11 @@
 """
-Main job: the whole lab in one Spark application.
-
+main job: the whole lab in one spark application (base built once, then 3.a, 3.b, 3.c, validation).
     ./run.sh main.py                          # dev subset
-    ./run.sh main.py "data/gsod/*/*.csv"      # full data (the real run, ~15 min)
-    ./run.sh main.py "data/gsod/*/*.csv" --no-validation
+    ./run.sh main.py "data/gsod/*/*.csv"      # full data (the real run)
     ./run.sh main.py "data/gsod/2022/*.csv" --no-persist --out=output/caching/nopersist
-        --no-persist : caching experiment, base RDD NOT persisted (every action re-reads the CSVs)
-        --out=DIR    : write the outputs to DIR (experiments: caching, E4) instead of output/
-
-Builds the cleaned, cached base RDD ONCE (pipeline.build_base), then runs the
-three analyses and the validation checks on it. Writes the 6 required files:
-
-    output/temp_monthly.csv           (3.A)
-    output/temp_yearly_trend.csv      (3.A)
-    output/top_max_temp_stations.csv (3.A)
-    output/precip_seasonal.csv        (3.B)
-    output/extremes_by_country.csv    (3.C)
-    output/summary.txt                (warmest year, wettest country, highest gust)
-plus output/validation_report.txt.
+flags: --no-validation, --no-persist (caching experiment), --out=DIR (experiments write elsewhere)
+writes temp_monthly, temp_yearly_trend, top_max_temp_stations, precip_seasonal,
+extremes_by_country (.csv), summary.txt and validation_report.txt.
 """
 import os
 import sys
@@ -34,10 +22,8 @@ from pipeline import DEV_INPUT, build_base
 
 
 def write_lines(lines, filename):
-    """Write a small driver-side result (a few lines) to output/filename.
-    These lines are already on the driver (returned by the analyses), so plain
-    Python is enough - no need for an RDD + coalesce(1) like the CSV files."""
-    out_dir = pipeline.OUTPUT_DIR       # module attribute: the value build_base set
+    """write a few driver-side lines to OUTPUT_DIR/filename with plain python (no rdd needed)."""
+    out_dir = pipeline.OUTPUT_DIR       # the value build_base set
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, filename)
     with open(path, "w") as f:
@@ -46,13 +32,14 @@ def write_lines(lines, filename):
 
 
 def main():
+    """parse flags, build the base once, run the 3 analyses + validation, print timings."""
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     out = [a.split("=", 1)[1] for a in flags if a.startswith("--out=")]
     path = args[0] if args else DEV_INPUT
     pipeline.PERSIST = "--no-persist" not in flags
 
-    # The app name (shown in the Spark UI / History Server) says which experiment it is.
+    # the app name (spark ui / history server) shows which experiment this is
     sc = SparkContext(appName="gsod-main " + " ".join(sys.argv[1:]))
     sc.setLogLevel("ERROR")
     print(f"\nInput: {path}   master: {sc.master}   parallelism: {sc.defaultParallelism}"
@@ -66,7 +53,7 @@ def main():
         pipeline.OUTPUT_DIR = out[0]
     if pipeline.PERSIST:
         print(f"Base rows: {base.count()}")
-        pipeline.storage_info(sc)               # what the Storage tab shows
+        pipeline.storage_info(sc)               # what the storage tab shows
 
     summary = [f"GSOD climate summary - input: {path}", ""]
     for name, module in (("3.A temperature", analysis_temp),
@@ -91,7 +78,7 @@ def main():
         write_lines(report, "validation_report.txt")
 
     total = time.time() - t0
-    # With --no-persist every re-read adds to the counters again: compare with a persist run.
+    # with --no-persist every re-read adds to the counters again: compare with a persist run
     print("\n=== accumulators at the end ===")
     for name, a in acc.items():
         print(f"   {name:<16} {a.value:>12}")
