@@ -23,3 +23,5 @@ __pycache__/
 .DS_Store
 # ide settings
 .idea/
+# submission zip (built from the repo, not tracked)
+*.zip
