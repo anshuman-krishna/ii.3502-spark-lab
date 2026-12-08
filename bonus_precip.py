@@ -20,7 +20,7 @@ from analysis_precip import (MIN_REPORTED_DAYS_YEAR, MIN_STATIONS_COUNTRY,
                              MIN_DAYS_COUNTRY, SEASON_ORDER)
 from e1_scalability import spark_metrics
 
-OUT = "output/bonus"
+OUT = "output/bonus"                  # set by main(): output/dev/bonus for any input but the full data
 RESULTS = f"{OUT}/bonus_results.csv"
 
 
@@ -122,7 +122,10 @@ def run_rdd(spark, path):
 
 def main():
     """run one mode (df, dfcache or rdd), time it, append the metrics row."""
+    global OUT, RESULTS
     mode, path = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else pipeline.DEV_INPUT
+    OUT = "output/bonus" if path == pipeline.FULL_INPUT else "output/dev/bonus"   # dev runs never touch the real results
+    RESULTS = f"{OUT}/bonus_results.csv"
     spark = SparkSession.builder.appName(f"bonus-3B-{mode}").getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
     t0 = time.time()

@@ -17,6 +17,8 @@ import pipeline
 from pipeline import build_base
 
 RESULTS = "output/e1/e1_results.csv"
+# the three inputs of e1.sh; any other input writes to output/dev/e1 instead
+E1_INPUTS = ("data/gsod/2022/*.csv", "data/gsod/2022/*.csv,data/gsod/2023/*.csv", "data/gsod/*/*.csv")
 COLUMNS = ("run", "input", "master", "cores", "rows", "build_s", "analysis_s", "total_s",
            "jobs", "stages", "tasks", "input_mb", "shuffle_read_mb", "shuffle_write_mb")
 
@@ -38,7 +40,10 @@ def spark_metrics(sc):
 
 def main():
     """time build_base and 3.a separately, then append the metrics row."""
+    global RESULTS
     label, path = sys.argv[1], sys.argv[2]
+    out = "output/e1" if path in E1_INPUTS else "output/dev/e1"
+    RESULTS = f"{out}/e1_results.csv"
     sc = SparkContext(appName=f"E1-{label}")
     sc.setLogLevel("ERROR")
     print(f"\nE1 run {label}: input {path}  master {sc.master}  "
@@ -48,7 +53,7 @@ def main():
     base, _ = build_base(sc, path)
     rows = base.count()
     build_s = time.time() - t0
-    pipeline.OUTPUT_DIR = "output/e1"   # never overwrite the real results in output/
+    pipeline.OUTPUT_DIR = out           # never overwrite the real results in output/
 
     t1 = time.time()
     analysis_temp.run(sc, base)
