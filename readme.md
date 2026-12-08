@@ -6,9 +6,15 @@ cleans the noaa global surface summary of the day (gsod) data for 2022-2024, con
 
 - apache spark 4.3.0 (pre-built for hadoop 3), unpacked next to this folder as `../spark-4.3.0-bin-hadoop3`
 - java 21 (17+ works), python 3.10
-- data: `<year>.tar.gz` from https://www.ncei.noaa.gov/data/global-summary-of-the-day/archive/ unpacked into `data/gsod/<year>/`. `data/country-list.txt` is included.
+- data (not in the submission zip, which has no `data/` folder): create `data/` in this folder, then
+  - `data/gsod/<year>/`: `<year>.tar.gz` for 2022, 2023 and 2024 from https://www.ncei.noaa.gov/data/global-summary-of-the-day/archive/, each unpacked into its year folder (one csv per station)
+  - `data/country-list.txt`: https://www.ncei.noaa.gov/pub/data/noaa/country-list.txt (also in the git repository)
+  ```bash
+  mkdir -p data/gsod && curl -o data/country-list.txt https://www.ncei.noaa.gov/pub/data/noaa/country-list.txt
+  for y in 2022 2023 2024; do mkdir -p data/gsod/$y && curl -L https://www.ncei.noaa.gov/data/global-summary-of-the-day/archive/$y.tar.gz | tar -xz -C data/gsod/$y; done
+  ```
 - `e4.sh` and `history.sh` call spark's `sbin` scripts through a symlink (they break on paths with spaces). create it once: `ln -sfn "$(cd ../spark-4.3.0-bin-hadoop3 && pwd)" ~/spark-lab5`
-- the zip includes a small dev subset in `data/gsod/` (norway, portugal, sydney area: 142 files), so every `./run.sh <script>` without an input runs at once. the full data is only needed for `"data/gsod/*/*.csv"`.
+- every `./run.sh <script>` without an input uses a small dev subset of those files (norway, portugal, sydney area: 142 files, seconds) and writes to `output/dev/`. `"data/gsod/*/*.csv"` is the full run.
 - `run.sh` sets `JAVA_HOME` with the macos helper `/usr/libexec/java_home`. on linux or wsl, set `JAVA_HOME` yourself and call `spark-submit` with the same arguments as `run.sh`.
 
 ### run
@@ -51,4 +57,4 @@ python3 eventlog_summary.py e4                # text summary of event logs (need
 | `bonus_precip.py` | bonus: 3.b with dataframes and spark sql |
 | `eventlog_summary.py`, `history.sh`, `phase5.sh` | event logs, history server, the chain of long runs |
 | `output/` | results of the full run, plus `e1/`, `e2/`, `e3/`, `e4/`, `caching/`, `bonus/` evidence |
-| `logs/` | the console output of every run (event logs in `logs/spark-events/` are not included) |
+| `logs/` | git repository only (not in the submission zip): the console output of every run |
