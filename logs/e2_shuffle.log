@@ -1,0 +1,24 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 01:22:09 WARN Utils: Your hostname, Xenos, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/08 01:22:09 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/08 01:22:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 01:22:10 INFO SparkContext: Running Spark version 4.3.0
+26/12/08 01:22:10 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/08 01:22:10 INFO SparkContext: Java version 21.0.13.1+2-LTS
+Setting Spark log level to "WARN".
+
+E2 input data/gsod/2022/*.csv: 3982389 rows, 16 partitions
+
+a) mean temperature per country
+   A1_groupByKey         1.8 s  tasks   32  shuffle write       143 rec    14.420 mb  read       143 rec    14.420 mb
+   A2_reduceByKey        1.1 s  tasks   32  shuffle write       143 rec     0.017 mb  read       143 rec     0.017 mb
+   same result: True (228 countries)
+
+b) rows per country
+   B1_broadcast          1.3 s  tasks   32  shuffle write       143 rec     0.014 mb  read       143 rec     0.014 mb
+   B2_rdd_join           4.1 s  tasks   96  shuffle write       624 rec     0.189 mb  read       624 rec     0.189 mb
+   same result: True (228 countries)
+
+   wrote output/e2/e2_results.csv

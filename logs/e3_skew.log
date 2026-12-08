@@ -1,0 +1,23 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 01:23:02 WARN Utils: Your hostname, Xenos, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/08 01:23:02 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/08 01:23:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 01:23:03 INFO SparkContext: Running Spark version 4.3.0
+26/12/08 01:23:03 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/08 01:23:03 INFO SparkContext: Java version 21.0.13.1+2-LTS
+Setting Spark log level to "WARN".
+
+E3 input data/gsod/2022/*.csv: 3977409 (country, temp) rows
+
+   16 partitions: max 1122041 rows (partition 14, mostly UNITED STATES 957138), median 179269, min 38876
+   64 partitions: max 975442 rows (partition 62, mostly UNITED STATES 957138), median 22554, min 0
+
+   G16_groupByKey    16 partitions    0.6 s  shuffle kb per task: max   4130.0 median   644.0  task ms: max   118 median   51
+   G64_groupByKey    64 partitions    0.8 s  shuffle kb per task: max   3601.4 median    80.4  task ms: max   108 median   50
+   S16_salted        16 partitions    1.4 s  shuffle kb per task: max   1032.9 median   893.0  task ms: max   114 median   92
+   R16_reduceByKey   16 partitions    0.6 s  shuffle kb per task: max      1.4 median     1.1  task ms: max    79 median   52
+
+   same result in all four: True (228 countries)
+   wrote output/e3/e3_partitions.csv and output/e3/e3_results.csv

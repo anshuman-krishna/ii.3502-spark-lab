@@ -1,0 +1,5 @@
+version,partitions,time_s,reduce_tasks,max_read_kb,median_read_kb,max_over_median,max_task_ms,median_task_ms
+G16_groupByKey,16,0.6,16,4130.0,644.0,6.4,118,51
+G64_groupByKey,64,0.8,64,3601.4,80.4,44.8,108,50
+S16_salted,16,1.4,16,1032.9,893.0,1.2,114,92
+R16_reduceByKey,16,0.6,16,1.4,1.1,1.3,79,52

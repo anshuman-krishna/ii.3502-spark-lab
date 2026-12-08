@@ -1,0 +1,5 @@
+version,what,time_s,stages,tasks,shuffle_write_records,shuffle_write_mb,shuffle_read_records,shuffle_read_mb
+A1_groupByKey,"mean temp per country, groupByKey",1.8,2,32,143,14.42,143,14.42
+A2_reduceByKey,"mean temp per country, reduceByKey",1.1,2,32,143,0.017,143,0.017
+B1_broadcast,"rows per country, broadcast lookup",1.3,2,32,143,0.014,143,0.014
+B2_rdd_join,"rows per country, rdd join",4.1,3,96,624,0.189,624,0.189
